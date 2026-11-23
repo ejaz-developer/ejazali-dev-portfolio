@@ -1,0 +1,175 @@
+---
+title: "How to Get Better Results from AI Coding Agents: 5 Practical Habits"
+description: "Improve AI coding agent workflows with better planning, clear specifications, focused tickets, model selection, context management, and automated code reviews."
+date: 2026-11-23
+tags:
+  - agentic-engineering
+  - coding-agents
+  - software-development
+  - developer-workflow
+  - ai-assisted-development
+draft: false
+faq:
+  - question: "How do you get better results from AI coding agents?"
+    answer: "Start by clarifying the requirements, turning them into detailed specifications, breaking the work into small tickets, and giving each ticket a focused context. Good planning and clear instructions usually matter more than simply choosing a bigger model."
+  - question: "Should I use a powerful model for coding?"
+    answer: "Use your strongest reasoning model for complex planning, requirements analysis, and architectural decisions. For well-defined implementation tasks, a less expensive model is often sufficient."
+  - question: "How much context should a coding agent use?"
+    answer: "There is no universal context limit, but keeping sessions relatively small helps maintain focus. Around 40% context usage can be a useful personal checkpoint for compacting or starting a fresh session, depending on the model and task."
+  - question: "Should I let AI coding agents review their own code?"
+    answer: "Yes, agent-assisted reviews can catch obvious bugs, missing requirements, and common mistakes. However, they should complement human review, not replace it, especially for security, architecture, and critical business logic."
+
+---
+I've been changing how I work with coding agents, and the biggest improvements haven't come from switching to smarter models. They've come from changing how I plan, delegate, and manage the work.
+
+**The secret to getting better results from coding agents is giving them better context and smaller, well-defined tasks.** Here are five habits that have made my development workflow more predictable and efficient.
+
+## 1. Start with a grilling session
+
+Before asking a coding agent to write code, I first ask it to challenge my idea.
+
+There is a skill called **"Grill Me"** that follows a simple approach: explain what you want to build, and let the agent ask questions until both of you understand the problem.
+
+Instead of immediately accepting your initial explanation, the agent should challenge assumptions and investigate things like:
+
+- What problem are we actually solving?
+- Who will use this feature?
+- What should happen in different scenarios?
+- What are the edge cases?
+- Are there any technical or business constraints?
+- What should we explicitly avoid building?
+
+This process can feel annoying because the agent keeps asking questions instead of writing code.
+
+But spending ten minutes clarifying requirements can save hours of implementing the wrong solution.
+
+**My rule: Don't let the agent start implementing until it understands what you actually want.**
+
+## 2. Turn specifications into small tickets
+
+Once the grilling session is complete, turn the discussion into a proper specification.
+
+The specification should describe:
+
+- The problem and expected outcome.
+- Functional requirements.
+- Technical constraints.
+- Important edge cases.
+- Acceptance criteria.
+
+After that, use a skill like **"To Ticket"** to break the specification into smaller, independent development tasks.
+
+For example, instead of asking an agent to build an entire authentication system, break it down into:
+
+1. Create the database schema.
+2. Implement user registration.
+3. Implement login and session management.
+4. Add password reset functionality.
+5. Add authentication middleware.
+6. Write tests for authentication flows.
+
+Each ticket should have a clear objective and acceptance criteria.
+
+**Give every ticket its own fresh coding agent session.**
+
+This prevents unrelated implementation details from accumulating in one conversation and makes it easier to understand, review, and debug individual changes.
+
+## 3. Match the model to the job
+
+Not every development task needs your most expensive model.
+
+I approach model selection based on the type of work.
+
+**Use your strongest reasoning model for:**
+
+- Requirements analysis.
+- Grilling sessions.
+- System architecture.
+- Technical decisions.
+- Breaking complex problems into smaller tasks.
+
+**Use a cheaper model for:**
+
+- Implementing well-defined tickets.
+- Writing straightforward components.
+- Creating tests.
+- Fixing isolated bugs.
+- Repetitive development tasks.
+
+The reasoning-heavy work happens before implementation. Once the specifications and acceptance criteria are clear, implementation becomes a much more structured task.
+
+This doesn't mean cheaper models are always better for coding. Complex implementation can still require a stronger model.
+
+The goal is to spend model capacity where it provides the most value, rather than using the most expensive option for everything.
+
+## 4. Keep your context window under control
+
+Long coding agent sessions accumulate context.
+
+As the conversation grows, the agent has to work with more previous messages, decisions, code changes, and unrelated information.
+
+This can make it harder to maintain focus, especially when the session contains several different tasks.
+
+One habit I've adopted is using **40% context usage as a checkpoint**.
+
+When a session approaches that point, I consider compacting the context or starting a fresh session with a summary of the relevant information.
+
+A useful handoff summary should include:
+
+- What has already been completed.
+- Important architectural decisions.
+- Files and components involved.
+- Current implementation status.
+- Remaining tasks.
+- Known issues and constraints.
+
+One important distinction: 40% isn't a universal technical threshold. Different models and tasks behave differently. Treat it as a practical workflow rule, not a guarantee that quality drops after a specific percentage.
+
+**The objective is to keep the agent focused on the current task instead of carrying unnecessary conversation history.**
+
+## 5. Let your coding agent review the implementation
+
+After implementation, don't immediately spend your own attention inspecting every changed file.
+
+First, ask another agent session to review the changes.
+
+You can use dedicated code review skills or give the agent a review checklist covering:
+
+- Bugs and incorrect logic.
+- Missing requirements.
+- Security vulnerabilities.
+- Edge cases.
+- Performance problems.
+- Missing or inadequate tests.
+- Unnecessary complexity.
+
+For better results, use a fresh review session with access to the relevant specifications and code changes. This helps separate implementation from evaluation.
+
+Ask the reviewer to report findings with file references, severity, and an explanation of why each issue matters.
+
+However, don't blindly accept its conclusions. AI reviewers can miss problems or report issues that aren't real.
+
+**Use automated review to filter obvious problems, then spend your own attention on important architectural, security, and business decisions.**
+
+## The bigger lesson: Better planning beats blindly using bigger models
+
+These habits aren't complicated, but together they change how you work with coding agents.
+
+My workflow looks like this:
+
+1. **Grill:** Challenge the idea and clarify requirements.
+2. **Specify:** Turn the discussion into clear specifications.
+3. **Ticket:** Break the work into small, independent tasks.
+4. **Implement:** Assign each ticket to a fresh agent session using an appropriate model.
+5. **Manage context:** Compact or reset sessions when necessary.
+6. **Review:** Let an agent inspect the implementation before human review.
+
+The important shift is moving away from treating coding agents as tools that simply write code and toward treating them as collaborators working within a structured engineering process.
+
+A smarter model can help, but it cannot reliably compensate for unclear requirements, poorly defined tasks, or bad architectural decisions.
+
+**The quality of your instructions, specifications, and workflow determines how much value you get from your coding agents.**
+
+I'm still experimenting with different approaches to Agentic Engineering, and I'm interested in learning how other developers structure their workflows.
+
+If you're building software with coding agents and want to improve your development process, [see my services](/#services) or [reach out](/#contact).
