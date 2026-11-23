@@ -3,7 +3,7 @@ export const site = {
   fullName: "Ejaz",
   tagline: "I build web apps that kill manual work.",
   description:
-    "Full-stack developer building business web apps and founder MVPs that replace manual processes. Available for new projects.",
+    "Full-stack AI engineer building business web apps and founder MVPs that replace manual processes. Available for new projects.",
   url: "https://hello-ejaz.vercel.app",
   socials: [
     {

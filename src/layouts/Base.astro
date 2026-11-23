@@ -15,11 +15,11 @@ interface Props {
 const {
   title,
   description = site.description,
-  ogImage = "/og-default.png",
+  ogImage = "https://metatags.io/images/meta-tags.png",
   ogType = "website",
   url,
 } = Astro.props;
-const pageTitle = title ? `${title} — ${site.name}` : `${site.name} — Full-Stack Developer`;
+const pageTitle = title ? `${title} — ${site.name}` : `${site.name} — Full-Stack AI ENGINEER`;
 const canonical = url ?? new URL(Astro.url.pathname, site.url).href;
 const resolvedOgImage = new URL(ogImage, site.url).href;
 ---
@@ -32,6 +32,7 @@ const resolvedOgImage = new URL(ogImage, site.url).href;
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{pageTitle}</title>
+    <meta name="title" content={pageTitle} />
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="alternate" type="application/rss+xml" title={site.name} href="/rss.xml" />
@@ -42,6 +43,7 @@ const resolvedOgImage = new URL(ogImage, site.url).href;
     <meta property="og:description" content={description} />
     <meta property="og:image" content={resolvedOgImage} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={canonical} />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={resolvedOgImage} />
