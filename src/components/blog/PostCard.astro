@@ -8,7 +8,7 @@ interface Props {
 }
 
 const { entry, index } = Astro.props;
-const { title, description, tags } = entry.data;
+const { title, description, tags, ogImage } = entry.data;
 const href = `/blog/${entry.id}`;
 const minutes = readingTimeMinutes(entry.body);
 
@@ -17,12 +17,15 @@ const washes = [
   "linear-gradient(135deg, #f6f7fa 0%, #e9edf8 55%, #eef1f8 100%)",
   "linear-gradient(135deg, #e4eaf9 0%, #f6f7fa 50%, #e9edf8 100%)",
 ];
+
+const wash = washes[index % washes.length];
+const background = ogImage ? `url(${ogImage}) center/cover no-repeat, ${wash}` : wash;
 ---
 
 <a href={href} class="group card flex flex-col overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-lift">
   <div
     class="relative flex aspect-[2/1] items-end p-5"
-    style={`background: ${washes[index % washes.length]};`}
+    style={`background: ${background};`}
     aria-hidden="true"
   >
     <span class="font-heading text-sm font-semibold tracking-tight text-navy/70">Article</span>
