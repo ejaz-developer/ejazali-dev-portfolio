@@ -1,6 +1,6 @@
 export const site = {
   name: "Ejaz",
-  fullName: "Ejaz",
+  fullName: "Ejac Ali",
   tagline: "I build web apps that kill manual work.",
   description:
     "Full-stack AI engineer building business web apps and founder MVPs that replace manual processes. Available for new projects.",
