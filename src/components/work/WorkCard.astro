@@ -14,17 +14,19 @@ const inProgress = status === "in-progress";
 const Tag = href ? "a" : "article";
 
 const washes = [
-  "linear-gradient(135deg, #e9edf8 0%, #f6f7fa 60%, #dde5f8 100%)",
-  "linear-gradient(135deg, #f6f7fa 0%, #e9edf8 55%, #eef1f8 100%)",
-  "linear-gradient(135deg, #e4eaf9 0%, #f6f7fa 50%, #e9edf8 100%)",
+  "linear-gradient(135deg, var(--color-surface) 0%, var(--color-navy-wash) 100%)",
+  "linear-gradient(135deg, var(--color-navy-wash) 0%, var(--color-surface) 100%)",
+  "linear-gradient(135deg, var(--background) 0%, var(--color-surface) 100%)",
 ];
 ---
 
 <Tag
   {...(href ? { href } : {})}
+  data-reveal
+  data-card
   class:list={[
-    "group card flex flex-col overflow-hidden transition-all duration-300",
-    href && "hover:-translate-y-1 hover:shadow-lift",
+    "group card flex flex-col overflow-hidden transition-[translate,border-color,box-shadow] duration-300",
+    href && "hover:-translate-y-1 hover:border-navy/40 hover:shadow-lift",
     !href && "cursor-default",
   ]}
 >

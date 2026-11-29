@@ -1,16 +1,26 @@
 import { useState, type SubmitEvent } from "react";
 import { Button } from "../ui/button";
 
-const FORMSPREE_ENDPOINT = "https://formspree.io/f/YOUR_FORM_ID";
+const FORMSPREE_ENDPOINT = "https://formspree.io/f/xvkkkkql";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
+export interface ContactService {
+  id: string;
+  title: string;
+}
+
+interface ContactFormProps {
+  /** Services to offer as options, straight from `src/data/site.ts`. */
+  services?: readonly ContactService[];
+}
+
 const inputClass =
-  "w-full rounded-xl border border-line bg-white px-4 py-3 text-[0.95rem] text-ink placeholder:text-ink-muted/70 transition-all duration-200 hover:border-navy/30 focus-visible:border-navy focus-visible:outline-2 focus-visible:outline-ring/30";
+  "w-full rounded-xl border border-line bg-background px-4 py-3 text-[0.95rem] text-ink placeholder:text-ink-muted/70 transition-all duration-200 hover:border-navy/30 focus-visible:border-navy focus-visible:outline-2 focus-visible:outline-ring/30 focus-visible:ring-2 focus-visible:ring-navy/30";
 
 const labelClass = "text-sm font-semibold text-ink";
 
-export default function ContactForm() {
+export default function ContactForm({ services = [] }: ContactFormProps) {
   const [status, setStatus] = useState<Status>("idle");
 
   async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
@@ -71,6 +81,22 @@ export default function ContactForm() {
         </div>
       </div>
       <div className="flex flex-col gap-2">
+        <label htmlFor="service" className={labelClass}>
+          Service
+        </label>
+        <select id="service" name="service" required defaultValue="" className={`${inputClass} bg-card`}>
+          <option value="" disabled>
+            What do you need?
+          </option>
+          {services.map((service) => (
+            <option key={service.id} value={service.title}>
+              {service.title}
+            </option>
+          ))}
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div className="flex flex-col gap-2">
         <label htmlFor="message" className={labelClass}>
           Project
         </label>
@@ -93,7 +119,7 @@ export default function ContactForm() {
           type="submit"
           size="lg"
           disabled={status === "sending"}
-          className="mt-1"
+          className="wave-btn mt-1"
         >
           {status === "sending" ? "Sending…" : "Send message"}
           {status !== "sending" && (

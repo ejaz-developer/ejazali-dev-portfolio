@@ -1,4 +1,5 @@
 ---
+import { ClientRouter } from "astro:transitions";
 import "../styles/global.css";
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
@@ -15,7 +16,7 @@ interface Props {
 const {
   title,
   description = site.description,
-  ogImage = "https://metatags.io/images/meta-tags.png",
+  ogImage = "/og-default.png",
   ogType = "website",
   url,
 } = Astro.props;
@@ -47,18 +48,31 @@ const resolvedOgImage = new URL(ogImage, site.url).href;
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={resolvedOgImage} />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#111111" />
+    <script is:inline>
+      document.documentElement.classList.add("js");
+    </script>
+    <ClientRouter />
   </head>
   <body class="relative min-h-dvh bg-background text-foreground antialiased">
-    <!-- THESIS: the category-standard personal-brand site, played straight at full craft — refuses both the dark-neon dev portfolio and any invented visual world. -->
-    <!-- OWN-WORLD: white ground with navy ink (#0e1424 / #16337a) as the only accent; Bricolage Grotesque display over Instrument Sans; soft navy-tinted shadows, pill buttons, rounded-2xl cards; one continuous skills ticker. -->
-    <!-- STORY: a founder meets the claim, the proof, the services, then the navy contact panel — and starts a project. -->
-    <!-- FIRST VIEWPORT: soft navy-tinted white wash; the claim set large with a marker stroke drawing under "manual work"; sub-line, navy pill CTA "Start a project", ghost "See the work", availability chip. -->
+    <!-- THESIS: the category-standard personal-brand site, played straight at full craft — refuses any invented visual world. -->
+    <!-- OWN-WORLD: dark ground (#111111) with dark surface cards (#1A1A1A), hairline #2A2A2A borders, white ink (#FFFFFF) with #B3B3AB secondary text, one yellow accent (#F9CA0B) for buttons, links and highlights, #111111 text on yellow; Poppins throughout; pill buttons, rounded-2xl cards; Motion scroll-reveal + hero entrance (reduced-motion safe); one continuous skills ticker. -->
+    <!-- STORY: a founder meets the claim, the proof, the services, then the contact panel — and starts a project. -->
+    <!-- FIRST VIEWPORT: dark page; the claim set large with a marker stroke drawing under "manual work"; sub-line, yellow pill CTA "Start a project", ghost "See the work", availability chip. -->
     <!-- FORM: canon (category standard), standing exit, seed 71e9af8e. FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md. -->
     <Nav />
     <main class="wall mx-auto w-full max-w-[80rem] px-5 sm:px-8">
       <slot />
     </main>
     <Footer />
+    <div class="cursor-ring" data-cursor-ring aria-hidden="true"><span></span></div>
+    <div class="cursor-dot" data-cursor-dot aria-hidden="true"></div>
+    <script>
+      import "../scripts/reveal";
+      import "../scripts/smooth-scroll";
+      import "../scripts/hero-headline";
+      import "../scripts/card-motion";
+      import "../scripts/cursor";
+    </script>
   </body>
 </html>

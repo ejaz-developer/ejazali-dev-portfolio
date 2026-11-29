@@ -1,17 +1,15 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/bricolage-grotesque";
-@import "@fontsource-variable/instrument-sans";
+@import "@fontsource/poppins/latin.css";
 
 @plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-heading: "Bricolage Grotesque Variable", "Instrument Sans Variable", ui-sans-serif,
-    sans-serif;
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Poppins", ui-sans-serif, system-ui, sans-serif;
 
   --color-sidebar-ring: var(--ring);
   --color-sidebar-border: var(--border);
@@ -45,24 +43,22 @@
   --color-foreground: var(--foreground);
   --color-background: var(--background);
 
-  /* World tokens: white ground, navy ink, one accent. */
-  --color-ink: #0e1424;
-  --color-ink-muted: #56617a;
-  --color-navy: #16337a;
-  --color-navy-deep: #10245a;
-  --color-navy-wash: #e9edf8;
-  --color-surface: #f6f7fa;
-  --color-line: #e3e6ee;
-  --color-on-navy: #f2f5fb;
+  /* World tokens: dark ground, white ink, one yellow accent. */
+  --color-ink: #ffffff;
+  --color-ink-muted: #b3b3ab;
+  --color-navy: #f9ca0b;
+  --color-navy-deep: #d9a90a;
+  --color-navy-wash: #2a2a2a;
+  --color-surface: #1a1a1a;
+  --color-line: #2a2a2a;
+  --color-on-navy: #111111;
   --color-live: #15803d;
   --color-live-bg: #dcfce7;
   --color-progress: #92400e;
   --color-progress-bg: #fef3c7;
 
-  --shadow-soft:
-    0 1px 2px rgb(14 20 36 / 0.05), 0 16px 40px -12px rgb(14 20 36 / 0.1);
-  --shadow-lift:
-    0 2px 4px rgb(14 20 36 / 0.06), 0 24px 56px -16px rgb(14 20 36 / 0.18);
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.4), 0 16px 40px -12px rgb(0 0 0 / 0.5);
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.45), 0 24px 56px -16px rgb(0 0 0 / 0.6);
 
   --radius-sm: 0.375rem;
   --radius-md: 0.625rem;
@@ -73,60 +69,41 @@
   --radius-4xl: 2rem;
 }
 
-:root {
-  --background: #ffffff;
-  --foreground: #0e1424;
-  --card: #ffffff;
-  --card-foreground: #0e1424;
-  --popover: #ffffff;
-  --popover-foreground: #0e1424;
-  --primary: #16337a;
-  --primary-foreground: #f2f5fb;
-  --secondary: #f6f7fa;
-  --secondary-foreground: #0e1424;
-  --muted: #f6f7fa;
-  --muted-foreground: #56617a;
-  --accent: #16337a;
-  --accent-foreground: #f2f5fb;
-  --destructive: #b42318;
-  --border: #e3e6ee;
-  --input: #0e142433;
-  --ring: #16337a;
-  --chart-1: #16337a;
-  --chart-2: #56617a;
-  --chart-3: #15803d;
-  --chart-4: #e3e6ee;
-  --chart-5: #e9edf8;
-  --radius: 0.625rem;
-  --sidebar: #ffffff;
-  --sidebar-foreground: #0e1424;
-  --sidebar-primary: #16337a;
-  --sidebar-primary-foreground: #f2f5fb;
-  --sidebar-accent: #f6f7fa;
-  --sidebar-accent-foreground: #0e1424;
-  --sidebar-border: #e3e6ee;
-  --sidebar-ring: #16337a;
-}
-
+:root,
 .dark {
-  --background: #0e1424;
-  --foreground: #f2f5fb;
-  --card: #161d30;
-  --card-foreground: #f2f5fb;
-  --popover: #161d30;
-  --popover-foreground: #f2f5fb;
-  --primary: #7f9ae8;
-  --primary-foreground: #0e1424;
-  --secondary: #1b2338;
-  --secondary-foreground: #f2f5fb;
-  --muted: #1b2338;
-  --muted-foreground: #9aa4bd;
-  --accent: #7f9ae8;
-  --accent-foreground: #0e1424;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --background: #111111;
+  --foreground: #ffffff;
+  --card: #1a1a1a;
+  --card-foreground: #ffffff;
+  --popover: #1a1a1a;
+  --popover-foreground: #ffffff;
+  --primary: #f9ca0b;
+  --primary-foreground: #111111;
+  --secondary: #1a1a1a;
+  --secondary-foreground: #ffffff;
+  --muted: #1a1a1a;
+  --muted-foreground: #b3b3ab;
+  --accent: #f9ca0b;
+  --accent-foreground: #111111;
   --destructive: #f97066;
-  --border: #2a3350;
-  --input: #f2f5fb33;
-  --ring: #7f9ae8;
+  --border: #2a2a2a;
+  --input: #2a2a2a;
+  --ring: #f9ca0b;
+  --chart-1: #f9ca0b;
+  --chart-2: #b3b3ab;
+  --chart-3: #15803d;
+  --chart-4: #2a2a2a;
+  --chart-5: #1a1a1a;
+  --radius: 0.625rem;
+  --sidebar: #1a1a1a;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #f9ca0b;
+  --sidebar-primary-foreground: #111111;
+  --sidebar-accent: #2a2a2a;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #2a2a2a;
+  --sidebar-ring: #f9ca0b;
 }
 
 @layer base {
@@ -152,16 +129,6 @@
     background: var(--color-navy);
     color: var(--color-on-navy);
   }
-  .prose {
-    --tw-prose-body: var(--color-ink-muted);
-    --tw-prose-headings: var(--color-ink);
-    --tw-prose-links: var(--color-navy);
-    --tw-prose-bold: var(--color-ink);
-    --tw-prose-bullets: var(--color-navy);
-    --tw-prose-hr: #0e14241a;
-    --tw-prose-code: #92400e;
-    --tw-prose-quote-borders: #e3e6ee;
-  }
 }
 
 @layer components {
@@ -177,7 +144,7 @@
     gap: 1.5rem;
   }
 
-  /* Card: the standard container — white, hairline, soft depth. */
+  /* Card: the standard container — dark surface, hairline, soft depth. */
   .card {
     background-color: var(--color-card);
     border: 1px solid var(--color-line);
@@ -198,7 +165,7 @@
     gap: 0.45rem;
     border: 1px solid var(--color-line);
     border-radius: 999px;
-    background: #ffffff;
+    background: var(--color-surface);
     padding: 0.5rem 0.9rem;
     font-size: 0.875rem;
     font-weight: 500;
@@ -238,10 +205,28 @@
     }
   }
 
-  .marker path {
+  /* Hero rotating line: every phrase sits in one grid cell; `data-live` is on screen. */
+  .headline-phrase {
+    grid-area: 1 / 1;
+    position: relative;
+    justify-self: start;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+      opacity 420ms var(--ease-out),
+      transform 420ms var(--ease-out);
+  }
+  .headline-phrase[data-live] {
+    opacity: 1;
+    transform: none;
+  }
+  .headline-marker {
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
-    animation: marker-draw 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.75s both;
+  }
+  .headline-phrase[data-live] .headline-marker {
+    animation: marker-draw 700ms cubic-bezier(0.16, 1, 0.3, 1) 120ms forwards;
   }
   @keyframes marker-draw {
     to {
@@ -270,7 +255,8 @@
     animation: marquee 38s linear infinite;
     width: max-content;
   }
-  .marquee-track:hover {
+  .marquee-track:hover,
+  .marquee:hover .marquee-track {
     animation-play-state: paused;
   }
   @keyframes marquee {
@@ -292,13 +278,239 @@
 
   @media (prefers-reduced-motion: reduce) {
     .rise > *,
-    .marker path,
     .marquee-track,
     .availability-dot {
       animation: none !important;
     }
-    .marker path {
+  }
+}
+
+.prose.prose {
+    --tw-prose-body: var(--color-ink-muted);
+    --tw-prose-headings: var(--color-ink);
+    --tw-prose-lead: var(--color-ink-muted);
+    --tw-prose-links: var(--color-navy);
+    --tw-prose-bold: var(--color-ink);
+    --tw-prose-counters: var(--color-ink-muted);
+    --tw-prose-bullets: var(--color-navy);
+    --tw-prose-hr: var(--color-line);
+    --tw-prose-quotes: var(--color-ink);
+    --tw-prose-quote-borders: var(--color-line);
+    --tw-prose-captions: var(--color-ink-muted);
+    --tw-prose-kbd: var(--color-ink);
+    --tw-prose-kbd-shadows: 255 255 255;
+    --tw-prose-code: var(--color-navy);
+    --tw-prose-pre-code: var(--color-ink);
+    --tw-prose-pre-bg: var(--color-surface);
+    --tw-prose-th-borders: var(--color-line);
+    --tw-prose-td-borders: var(--color-line);
+  }
+
+
+@layer components {
+  /* Hero entrance: CSS-only, reduced-motion safe. */
+  .hero-line {
+    display: block;
+  }
+  .hero-enter {
+    animation: hero-fade-up 0.6s var(--ease-out) both;
+    animation-delay: var(--hero-delay, 0ms);
+  }
+  @keyframes hero-fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* Progressive scroll reveal: hidden only when JS is running. */
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  .js [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Animated underline, draws left to right. */
+  .underline-draw {
+    position: relative;
+  }
+  .underline-draw::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.1em;
+    height: 1px;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 200ms var(--ease-out);
+  }
+  .underline-draw:hover::after,
+  .underline-draw:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  /* Cards: a navy spotlight follows the pointer; the card leans toward it (JS). */
+  [data-card] {
+    position: relative;
+  }
+  [data-card]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      220px circle at var(--card-x, 50%) var(--card-y, 50%),
+      color-mix(in oklab, var(--color-navy) 18%, transparent),
+      transparent 70%
+    );
+    transition: opacity 240ms var(--ease-out);
+  }
+  [data-card]:hover::after,
+  [data-card]:focus-visible::after {
+    opacity: 1;
+  }
+
+  /* Cursor: a dot on the point with a ring trailing it. `difference` keeps both
+     legible over the dark ground and over the yellow buttons. */
+  .cursor-dot,
+  .cursor-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0;
+    mix-blend-mode: difference;
+    transition: opacity 200ms var(--ease-out);
+  }
+  .cursor-on .cursor-dot,
+  .cursor-on .cursor-ring {
+    opacity: 1;
+  }
+  .cursor-dot {
+    width: 6px;
+    height: 6px;
+    margin: -3px 0 0 -3px;
+    border-radius: 999px;
+    background-color: #fff;
+  }
+  .cursor-ring > span {
+    position: absolute;
+    inset: -17px;
+    border: 1px solid rgb(255 255 255 / 0.8);
+    border-radius: 999px;
+    transition:
+      inset 240ms var(--ease-out),
+      background-color 240ms var(--ease-out);
+  }
+  .cursor-ring[data-active] > span {
+    inset: -26px;
+    background-color: rgb(255 255 255 / 0.12);
+  }
+  .cursor-ring[data-pressed] > span {
+    inset: -11px;
+  }
+
+  /* Buttons: one wave passes through on hover, then settles. */
+  .wave-btn {
+    --wave-tile: 26px;
+    --wave-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='7' viewBox='0 0 26 7'%3E%3Cpath d='M0 3.5Q6.5 1.2 13 3.5T26 3.5' fill='none' stroke='%23000' stroke-width='1.7'/%3E%3C/svg%3E");
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .wave-btn::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 7px;
+    background-color: currentColor;
+    opacity: 0;
+    pointer-events: none;
+    -webkit-mask-image: var(--wave-mask);
+    mask-image: var(--wave-mask);
+    -webkit-mask-size: var(--wave-tile) 7px;
+    mask-size: var(--wave-tile) 7px;
+    -webkit-mask-repeat: repeat-x;
+    mask-repeat: repeat-x;
+    transition: opacity 220ms var(--ease-out);
+  }
+  .wave-btn:hover::after,
+  .wave-btn:focus-visible::after {
+    opacity: 0.45;
+    animation: wave-travel 720ms linear infinite;
+  }
+  .wave-btn:hover,
+  .wave-btn:focus-visible {
+    animation: wave-pass 620ms var(--ease-out);
+  }
+  @keyframes wave-travel {
+    to {
+      -webkit-mask-position: var(--wave-tile) 0;
+      mask-position: var(--wave-tile) 0;
+    }
+  }
+  @keyframes wave-pass {
+    0% {
+      transform: translateY(0) rotate(0deg);
+    }
+    30% {
+      transform: translateY(-2px) rotate(-1.6deg);
+    }
+    62% {
+      transform: translateY(0) rotate(1.4deg);
+    }
+    100% {
+      transform: translateY(0) rotate(0deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-enter {
+      animation: none;
+    }
+    .js [data-reveal] {
+      opacity: 1;
+      transform: none;
+    }
+    .underline-draw::after {
+      transition: none;
+    }
+    .wave-btn,
+    .wave-btn::after {
+      animation: none;
+    }
+    .wave-btn::after {
+      display: none;
+    }
+    /* The headline still changes; it just crossfades instead of sliding. */
+    .headline-phrase {
+      transform: none;
+      transition: opacity 240ms linear;
+    }
+    .headline-phrase[data-live] .headline-marker {
+      animation: none;
       stroke-dashoffset: 0;
     }
   }
+}
+
+/* Unlayered so it beats the `cursor-*` utilities: only when the custom cursor runs. */
+html.cursor-custom,
+html.cursor-custom * {
+  cursor: none;
+}
+html.cursor-custom :is(input, textarea, select) {
+  cursor: auto;
 }

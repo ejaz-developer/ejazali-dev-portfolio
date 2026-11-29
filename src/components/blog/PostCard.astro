@@ -13,23 +13,23 @@ const href = `/blog/${entry.id}`;
 const minutes = readingTimeMinutes(entry.body);
 
 const washes = [
-  "linear-gradient(135deg, #e9edf8 0%, #f6f7fa 60%, #dde5f8 100%)",
-  "linear-gradient(135deg, #f6f7fa 0%, #e9edf8 55%, #eef1f8 100%)",
-  "linear-gradient(135deg, #e4eaf9 0%, #f6f7fa 50%, #e9edf8 100%)",
+  "linear-gradient(135deg, var(--color-surface) 0%, var(--color-navy-wash) 100%)",
+  "linear-gradient(135deg, var(--color-navy-wash) 0%, var(--color-surface) 100%)",
+  "linear-gradient(135deg, var(--background) 0%, var(--color-surface) 100%)",
 ];
 
 const wash = washes[index % washes.length];
 const background = ogImage ? `url(${ogImage}) center/cover no-repeat, ${wash}` : wash;
 ---
 
-<a href={href} class="group card flex flex-col overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-lift">
+<a href={href} data-reveal data-card class="group card flex flex-col overflow-hidden transition-[translate,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-navy/40 hover:shadow-lift">
   <div
     class="relative flex aspect-[2/1] items-end p-5"
     style={`background: ${background};`}
     aria-hidden="true"
   >
     <span class="font-heading text-sm font-semibold tracking-tight text-navy/70">Article</span>
-    <span class="absolute right-4 top-4 rounded-full bg-white/70 px-2.5 py-1 text-xs font-semibold text-navy">
+    <span class="absolute right-4 top-4 rounded-full bg-card/80 px-2.5 py-1 text-xs font-semibold text-navy">
       {minutes} min read
     </span>
   </div>
