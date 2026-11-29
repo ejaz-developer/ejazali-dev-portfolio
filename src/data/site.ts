@@ -1,6 +1,6 @@
 export const site = {
   name: "Ejaz",
-  fullName: "Ejac Ali",
+  fullName: "Ejaz Ali",
   tagline: "I build web apps that kill manual work.",
   description:
     "Full-stack AI engineer building business web apps and founder MVPs that replace manual processes. Available for new projects.",
@@ -32,25 +32,34 @@ export const skills = [
   { label: "Agentic Engineering", icon: "agentic" },
 ] as const;
 
-export const services = [
+export interface Service {
+  id: string;
+  title: string;
+  description: string;
+  /** Single fixed price, shown on the card. Keep real — no fabricated pricing. */
+  price: string;
+}
+
+export const services: readonly Service[] = [
   {
+    id: "founder-mvp",
     title: "Founder MVPs",
     description:
       "Zero to launched product. I scope, build, and ship a working MVP your first users can pay for.",
+    price: "$500",
   },
   {
+    id: "business-web-app",
     title: "Business Web Apps",
     description:
       "Custom internal tools that replace spreadsheets, copy-paste, and manual workflows.",
+    price: "$200",
   },
   {
-    title: "Process Automation",
-    description:
-      "Integrations, data pipelines, and background jobs that remove the busywork between your tools.",
-  },
-  {
+    id: "existing-product-improvement",
     title: "Existing Product Improvement",
     description:
       "Rebuilds, performance work, and feature delivery on apps you already have.",
+    price: "$500",
   },
-] as const;
+];
