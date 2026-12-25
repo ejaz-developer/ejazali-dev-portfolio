@@ -1,6 +1,6 @@
 export const site = {
   name: "Ejaz Ali",
-  email: "hello.ejaz@outlook.com",
+  email: "helloejazofficial@gmail.com",
   description:
     "Ejaz Ali is a freelance full-stack developer building websites, web and mobile apps, SaaS products and AI integrations for small agencies and service businesses.",
   url: "https://hello-ejaz.vercel.app",
