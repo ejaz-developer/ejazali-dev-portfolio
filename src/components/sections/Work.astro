@@ -1,16 +1,17 @@
 ---
 import { getCollection } from "astro:content";
-import SectionHeading from "../SectionHeading.astro";
+import { ArrowUpRight } from "lucide-react";
 import WorkCard from "../work/WorkCard.astro";
-
-const entries = (await getCollection("work")).sort(
-  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
-);
+const entries = (await getCollection("work"))
+  .filter(entry => entry.data.status === "finished")
+  .sort((a,b) => b.data.date.valueOf() - a.data.date.valueOf());
 ---
-
-<section class="flex flex-col gap-8">
-  <SectionHeading id="work" title="Work" note="Case studies" />
-  <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-    {entries.map((entry, i) => <WorkCard entry={entry} index={i} />)}
+<section class="block-section" id="work">
+  <div class="section-top">
+    <h2>Selected work</h2>
+    <a href="/work">All projects <ArrowUpRight size={17}/></a>
+  </div>
+  <div class="grid gap-8 md:grid-cols-2">
+    {entries.map(entry => <WorkCard entry={entry} />)}
   </div>
 </section>

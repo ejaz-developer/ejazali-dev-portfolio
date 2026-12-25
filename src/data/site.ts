@@ -1,9 +1,8 @@
 export const site = {
-  name: "Ejaz",
-  fullName: "Ejaz Ali",
-  tagline: "I build web apps that kill manual work.",
+  name: "Ejaz Ali",
+  email: "hello.ejaz@outlook.com",
   description:
-    "Full-stack AI engineer building business web apps and founder MVPs that replace manual processes. Available for new projects.",
+    "Ejaz Ali is a freelance full-stack developer building websites, web and mobile apps, SaaS products and AI integrations for small agencies and service businesses.",
   url: "https://hello-ejaz.vercel.app",
   socials: [
     {
@@ -20,46 +19,77 @@ export const site = {
   ],
 } as const;
 
-export const skills = [
-  { label: "React", icon: "react" },
-  { label: "Next.js", icon: "nextjs" },
-  { label: "TypeScript", icon: "typescript" },
-  { label: "Node.js", icon: "nodejs" },
-  { label: "Express", icon: "express" },
-  { label: "MongoDB", icon: "mongodb" },
-  { label: "Tailwind CSS", icon: "tailwind" },
-  { label: "shadcn/ui", icon: "shadcn" },
-  { label: "Agentic Engineering", icon: "agentic" },
-] as const;
+const brief =
+  "Hi Ejaz,\n\nMy business or agency: \nProject goal: \nRequired features: \nExisting site or designs: \nBudget (USD): \nTarget launch date: ";
+export const emailLink = packageEmail("Project");
 
-export interface Service {
-  id: string;
-  title: string;
-  description: string;
-  /** Single fixed price, shown on the card. Keep real — no fabricated pricing. */
-  price: string;
-}
-
-export const services: readonly Service[] = [
+export const services = [
   {
-    id: "founder-mvp",
-    title: "Founder MVPs",
-    description:
-      "Zero to launched product. I scope, build, and ship a working MVP your first users can pay for.",
+    id: "website",
+    title: "Business websites",
     price: "$500",
+    description:
+      "Show homeowners your work and make it easy to request a quote.",
+    includes: [
+      "Up to three mobile-friendly pages",
+      "Gallery with your project photos",
+      "Quote requests sent to your inbox",
+      "Setup on your domain",
+    ],
   },
   {
-    id: "business-web-app",
-    title: "Business Web Apps",
+    id: "web",
+    title: "Web applications",
+    price: "$1,000",
     description:
-      "Custom internal tools that replace spreadsheets, copy-paste, and manual workflows.",
-    price: "$200",
+      "Give your team one place to track inquiries from first call to booked job.",
+    includes: [
+      "Private team sign-in",
+      "Dashboard for one workflow",
+      "Searchable customer records",
+      "Status updates and job notes",
+    ],
   },
   {
-    id: "existing-product-improvement",
-    title: "Existing Product Improvement",
+    id: "saas",
+    title: "SaaS development",
+    price: "$1,500",
     description:
-      "Rebuilds, performance work, and feature delivery on apps you already have.",
-    price: "$500",
+      "Give your first customers a way to sign up, pay and use your product.",
+    includes: [
+      "Customer accounts and sign-in",
+      "One core product feature",
+      "Checkout for one subscription plan",
+      "Deployment to your hosting account",
+    ],
+  },
+  {
+    id: "ai",
+    title: "AI integrations",
+    price: "$300",
+    description:
+      "Turn an incoming inquiry into a summary or a draft reply you can review.",
+    includes: [
+      "Connection to one existing tool",
+      "One AI task using your examples",
+      "Editable output before sending",
+      "Testing with sample inquiries",
+    ],
+  },
+  {
+    id: "mobile",
+    title: "Mobile applications",
+    price: "$1,000",
+    description: "Let crews log work from a phone while they’re still on site.",
+    includes: [
+      "Up to three screens for iOS and Android",
+      "One task, such as a daily job log",
+      "Photo capture and notes saved on device",
+      "Test builds and source code",
+    ],
   },
 ];
+
+export function packageEmail(title: string) {
+  return `mailto:${site.email}?subject=${encodeURIComponent(title + " inquiry")}&body=${encodeURIComponent(brief)}`;
+}

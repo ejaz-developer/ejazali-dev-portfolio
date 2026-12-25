@@ -1,5 +1,5 @@
 ---
-import { ClientRouter } from "astro:transitions";
+import { ClientRouter, fade } from "astro:transitions";
 import "../styles/global.css";
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
@@ -20,7 +20,7 @@ const {
   ogType = "website",
   url,
 } = Astro.props;
-const pageTitle = title ? `${title} — ${site.name}` : `${site.name} — Full-Stack AI ENGINEER`;
+const pageTitle = title ? `${title} — ${site.name}` : `${site.name} — Freelance Full-Stack Developer`;
 const canonical = url ?? new URL(Astro.url.pathname, site.url).href;
 const resolvedOgImage = new URL(ogImage, site.url).href;
 ---
@@ -48,31 +48,14 @@ const resolvedOgImage = new URL(ogImage, site.url).href;
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={resolvedOgImage} />
-    <meta name="theme-color" content="#111111" />
-    <script is:inline>
-      document.documentElement.classList.add("js");
-    </script>
+    <meta name="theme-color" content="#0c1011" />
     <ClientRouter />
   </head>
-  <body class="relative min-h-dvh bg-background text-foreground antialiased">
-    <!-- THESIS: the category-standard personal-brand site, played straight at full craft — refuses any invented visual world. -->
-    <!-- OWN-WORLD: dark ground (#111111) with dark surface cards (#1A1A1A), hairline #2A2A2A borders, white ink (#FFFFFF) with #B3B3AB secondary text, one yellow accent (#F9CA0B) for buttons, links and highlights, #111111 text on yellow; Poppins throughout; pill buttons, rounded-2xl cards; Motion scroll-reveal + hero entrance (reduced-motion safe); one continuous skills ticker. -->
-    <!-- STORY: a founder meets the claim, the proof, the services, then the contact panel — and starts a project. -->
-    <!-- FIRST VIEWPORT: dark page; the claim set large with a marker stroke drawing under "manual work"; sub-line, yellow pill CTA "Start a project", ghost "See the work", availability chip. -->
-    <!-- FORM: canon (category standard), standing exit, seed 71e9af8e. FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md. -->
+  <body class="min-h-dvh antialiased">
     <Nav />
-    <main class="wall mx-auto w-full max-w-[80rem] px-5 sm:px-8">
+    <main class="wrap" transition:animate={fade({duration: "260ms"})}>
       <slot />
     </main>
     <Footer />
-    <div class="cursor-ring" data-cursor-ring aria-hidden="true"><span></span></div>
-    <div class="cursor-dot" data-cursor-dot aria-hidden="true"></div>
-    <script>
-      import "../scripts/reveal";
-      import "../scripts/smooth-scroll";
-      import "../scripts/hero-headline";
-      import "../scripts/card-motion";
-      import "../scripts/cursor";
-    </script>
   </body>
 </html>

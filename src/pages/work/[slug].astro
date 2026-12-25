@@ -61,6 +61,7 @@ const formatted = date.toLocaleDateString("en-US", {
         }
       </div>
     </header>
+    {entry.data.image && <img class="mb-12 rounded-md border border-line" src={entry.data.image} alt={`${title} interface`} />}
     <div class="prose prose-lg max-w-none">
       <Content />
     </div>

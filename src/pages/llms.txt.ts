@@ -16,7 +16,7 @@ export async function GET(context: APIContext) {
     "",
     `> ${site.description}`,
     "",
-    `Full-stack developer. I build web apps and MVPs that replace spreadsheets, copy-paste, and manual workflows.`,
+    `Email: ${site.email}`,
     "",
     `Site: ${absoluteUrl("/", context.site?.href)}`,
     `Contact: ${absoluteUrl("/#contact", context.site?.href)}`,

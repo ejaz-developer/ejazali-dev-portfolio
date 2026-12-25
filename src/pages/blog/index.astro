@@ -16,9 +16,9 @@ const posts = (await getCollection("blog")).filter(isPublished).sort(byDateDesc)
     <SectionHeading id="blog" title="Blog" note="Notes on building the right software" />
     {
       posts.length > 0 ? (
-        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {posts.map((entry, i) => (
-            <PostCard entry={entry} index={i} />
+        <div class="max-w-4xl">
+          {posts.map(entry => (
+            <PostCard entry={entry} />
           ))}
         </div>
       ) : (

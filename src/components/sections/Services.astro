@@ -1,60 +1,26 @@
 ---
-import { IconAppWindow, IconRocket, IconRefresh } from "@tabler/icons-react";
-import SectionHeading from "../SectionHeading.astro";
-import { services } from "../../data/site";
-
-// One icon per service, in order. Keep in sync with `services`.
-const icons = [IconRocket, IconAppWindow, IconRefresh];
+import { services, packageEmail } from "../../data/site";
+import { Check, ArrowUpRight } from "lucide-react";
 ---
-
-<section class="flex flex-col gap-8">
-  <SectionHeading id="services" title="Services" note="What I take on" />
-
-  <ul class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-    {
-      services.map((service, i) => {
-        const Icon = icons[i % icons.length];
-        return (
-          <li data-reveal>
-            <a
-              href={`#contact`}
-              data-card
-              class="group card flex h-full flex-col gap-5 p-7 transition-[translate,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:translate-x-1 hover:border-navy/40 hover:shadow-lift sm:p-8"
-            >
-              <span
-                class="flex size-12 shrink-0 items-center justify-center rounded-xl bg-navy-wash text-navy transition-colors duration-300 group-hover:bg-navy group-hover:text-on-navy"
-                aria-hidden="true"
-              >
-                <Icon size={24} stroke={1.7} />
-              </span>
-
-              <span class="flex flex-col gap-1.5">
-                <span class="font-heading text-lg font-semibold tracking-tight text-ink transition-colors duration-200 group-hover:text-navy sm:text-xl">
-                  {service.title}
-                </span>
-                <span class="text-sm leading-relaxed text-ink-muted sm:text-[0.95rem]">
-                  {service.description}
-                </span>
-              </span>
-
-              <span class="mt-auto flex flex-col gap-1 border-t border-line pt-5">
-                <span class="text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">Fixed price</span>
-                <span class="font-heading text-2xl font-semibold tracking-tight text-ink">{service.price}</span>
-              </span>
-
-              <span
-                class="link-arrow inline-flex items-center gap-2 text-sm font-semibold text-navy"
-                aria-hidden="true"
-              >
-                Start a project
-                <svg width="16" height="16" viewBox="0 0 14 14" fill="none">
-                  <path d="M1 7h11M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.7" />
-                </svg>
-              </span>
-            </a>
-          </li>
-        );
-      })
-    }
-  </ul>
+<section class="block-section" id="services">
+  <div class="section-top">
+    <h2>Project packages</h2>
+    <p>Starting prices in USD</p>
+  </div>
+  <div class="packages">
+    {services.map(({title, description, price, includes}) => (
+      <article class="service">
+        <h3>{title}</h3>
+        <p class="price">From <strong>{price}</strong></p>
+        <p>{description}</p>
+        <ul>
+          {includes.map(item => <li><Check size={17} aria-hidden="true"/>{item}</li>)}
+        </ul>
+        <a class="outline-link" href={packageEmail(title)} aria-label={`Ask about ${title}`}>
+          Ask about this package <ArrowUpRight size={17} aria-hidden="true"/>
+        </a>
+      </article>
+    ))}
+  </div>
+  <p class="mt-6 text-sm">You’ll get a written quote before work begins. Hosting, paid tools and app store fees are separate.</p>
 </section>

@@ -1,92 +1,12 @@
 ---
-const servicesLine = "Web apps · Founder MVPs · Automation";
-
-// The claim's middle line rotates. Every phrase shares one grid cell, so the
-// headline never reflows; `data-live` marks the one on screen.
-const headlinePhrases = ["kill the manual work", "run themselves", "replace busywork"];
+import { emailLink } from "../../data/site";
 ---
-
-<section class="relative overflow-hidden rounded-3xl" aria-label="Introduction">
-  <div
-    class="pointer-events-none absolute inset-0 -z-10"
-    aria-hidden="true"
-    style="background:
-      radial-gradient(ellipse 90% 80% at 75% -20%, var(--color-navy-wash) 0%, transparent 55%),
-      linear-gradient(180deg, var(--color-surface) 0%, var(--background) 70%);"
-  >
-  </div>
-
-  <div data-hero-content class="flex flex-col gap-8 px-1 pb-4 pt-14 sm:pt-20 lg:pt-24">
-    <h1
-      class="display text-[clamp(1.65rem,8.2vw,2.7rem)] text-ink sm:text-[clamp(2.7rem,7vw,5.6rem)]"
-    >
-      <span class="hero-line hero-enter" style="--hero-delay: 0ms;">Web apps that</span>
-      <span class="hero-line hero-enter grid" style="--hero-delay: 80ms;" data-headline>
-        {
-          headlinePhrases.map((phrase, i) => (
-            <span
-              class="headline-phrase"
-              data-headline-phrase
-              data-live={i === 0 ? "" : undefined}
-              aria-hidden={i === 0 ? undefined : "true"}
-            >
-              {phrase}
-              <svg
-                class="pointer-events-none absolute -bottom-1.5 left-0 h-[0.32em] w-full overflow-visible"
-                viewBox="0 0 200 14"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-                fill="none"
-              >
-                <path
-                  class="headline-marker"
-                  d="M2 9.5C42 4.5 118 3 198 7.5"
-                  stroke="var(--color-navy)"
-                  stroke-width="5"
-                  stroke-linecap="round"
-                  pathLength="1"
-                />
-              </svg>
-            </span>
-          ))
-        }
-      </span>
-      <span class="hero-line hero-enter" style="--hero-delay: 160ms;">in your business.</span>
-    </h1>
-
-    <p class="hero-enter max-w-[54ch] text-lg leading-relaxed text-ink-muted sm:text-xl" style="--hero-delay: 240ms;">
-      I&apos;m Ejaz, a full-stack developer. I turn spreadsheets, copy-paste, and busywork into
-      software that runs itself.
-    </p>
-
-    <div class="flex flex-wrap items-center gap-3">
-      <a
-        href="#contact"
-        class="wave-btn hero-enter inline-flex h-13 items-center gap-2 rounded-full bg-navy px-7 py-4 text-base font-semibold text-on-navy shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:bg-navy-deep hover:shadow-lift active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-        style="--hero-delay: 320ms;"
-      >
-        Start a project
-        <svg width="16" height="16" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-          <path d="M1 7h11M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.7"></path>
-        </svg>
-      </a>
-      <a
-        href="#work"
-        class="wave-btn hero-enter inline-flex h-13 items-center rounded-full border border-line bg-card px-7 py-4 text-base font-semibold text-ink transition-all duration-300 hover:-translate-y-0.5 hover:border-navy/40 hover:shadow-soft active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-        style="--hero-delay: 400ms;"
-      >
-        See the work
-      </a>
-      <p
-        class="hero-enter ml-1 inline-flex items-center gap-2.5 rounded-full border border-line bg-card px-4 py-2.5 text-sm font-medium text-ink-muted"
-        style="--hero-delay: 480ms;"
-      >
-        <span class="availability-dot inline-block size-2 rounded-full bg-live" aria-hidden="true"
-        ></span>
-        Available for new projects
-      </p>
-    </div>
-
-    <p class="hero-enter pt-2 text-sm text-ink-muted" style="--hero-delay: 560ms;">{servicesLine}</p>
+<section class="hero">
+  <p class="eyebrow">Ejaz Ali · Freelance full-stack developer</p>
+  <h1>Websites and apps for<br/> service businesses<span>.</span></h1>
+  <p class="intro">I help contractors turn site visits into quote requests and keep track of jobs. I also build websites and apps from agency designs.</p>
+  <div class="actions">
+    <a class="primary" href={emailLink}>Email me</a>
+    <a href="#services">See packages & pricing</a>
   </div>
 </section>

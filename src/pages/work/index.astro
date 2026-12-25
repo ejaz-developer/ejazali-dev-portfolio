@@ -11,9 +11,9 @@ const entries = (await getCollection("work")).sort(
 
 <Base title="Work" description="Case studies of web apps and MVPs built by Ejaz.">
   <section class="flex flex-col gap-8 py-12 sm:py-16">
-    <SectionHeading id="work" title="Work" note="Case studies" />
-    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {entries.map((entry, i) => <WorkCard entry={entry} index={i} />)}
+    <SectionHeading id="work" title="Work" note="Projects and work in progress" />
+    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+      {entries.map(entry => <WorkCard entry={entry} />)}
     </div>
   </section>
 </Base>

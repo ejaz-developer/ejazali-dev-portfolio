@@ -16,7 +16,7 @@ interface ContactFormProps {
 }
 
 const inputClass =
-  "w-full rounded-xl border border-line bg-background px-4 py-3 text-[0.95rem] text-ink placeholder:text-ink-muted/70 transition-all duration-200 hover:border-navy/30 focus-visible:border-navy focus-visible:outline-2 focus-visible:outline-ring/30 focus-visible:ring-2 focus-visible:ring-navy/30";
+  "w-full rounded-md border border-line bg-background px-4 py-3 text-[0.95rem] text-ink placeholder:text-ink-muted/70 transition-all duration-200 hover:border-navy/30 focus-visible:border-navy focus-visible:outline-2 focus-visible:outline-ring/30 focus-visible:ring-2 focus-visible:ring-navy/30";
 
 const labelClass = "text-sm font-semibold text-ink";
 
@@ -48,8 +48,13 @@ export default function ContactForm({ services = [] }: ContactFormProps) {
 
   if (status === "sent") {
     return (
-      <div className="rounded-2xl bg-navy-wash px-6 py-10 text-center">
-        <p className="font-heading text-2xl font-semibold tracking-tight text-ink">Message sent.</p>
+      <div
+        role="status"
+        className="rounded-md bg-navy-wash px-6 py-10 text-center"
+      >
+        <p className="font-heading text-2xl font-semibold tracking-tight text-ink">
+          Message sent.
+        </p>
         <p className="mt-2 text-sm text-ink-muted">
           Thanks for reaching out — I&apos;ll get back to you soon.
         </p>
@@ -58,13 +63,25 @@ export default function ContactForm({ services = [] }: ContactFormProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+    <form
+      action={FORMSPREE_ENDPOINT}
+      method="post"
+      onSubmit={handleSubmit}
+      className="flex flex-col gap-5"
+    >
       <div className="grid gap-5 sm:grid-cols-2">
         <div className="flex flex-col gap-2">
           <label htmlFor="name" className={labelClass}>
             Name
           </label>
-          <input id="name" name="name" type="text" required placeholder="Your name" className={inputClass} />
+          <input
+            id="name"
+            name="name"
+            type="text"
+            required
+            placeholder="Your name"
+            className={inputClass}
+          />
         </div>
         <div className="flex flex-col gap-2">
           <label htmlFor="email" className={labelClass}>
@@ -84,7 +101,13 @@ export default function ContactForm({ services = [] }: ContactFormProps) {
         <label htmlFor="service" className={labelClass}>
           Service
         </label>
-        <select id="service" name="service" required defaultValue="" className={`${inputClass} bg-card`}>
+        <select
+          id="service"
+          name="service"
+          required
+          defaultValue=""
+          className={`${inputClass} bg-card`}
+        >
           <option value="" disabled>
             What do you need?
           </option>
@@ -105,7 +128,7 @@ export default function ContactForm({ services = [] }: ContactFormProps) {
           name="message"
           required
           rows={5}
-          placeholder="What are you building, and what manual work should it kill?"
+          placeholder="What do you need? Include key features, budget and target date."
           className={`${inputClass} resize-y`}
         />
       </div>
@@ -119,12 +142,22 @@ export default function ContactForm({ services = [] }: ContactFormProps) {
           type="submit"
           size="lg"
           disabled={status === "sending"}
-          className="wave-btn mt-1"
+          className="rounded-md mt-1"
         >
           {status === "sending" ? "Sending…" : "Send message"}
           {status !== "sending" && (
-            <svg width="15" height="15" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-              <path d="M1 7h11M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.7" />
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 14 14"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M1 7h11M8 3l4 4-4 4"
+                stroke="currentColor"
+                stroke-width="1.7"
+              />
             </svg>
           )}
         </Button>
