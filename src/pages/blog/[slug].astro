@@ -28,7 +28,7 @@ const { entry, prev, next } = Astro.props;
 const { title, description, tags, date, updated, canonical, faq } = entry.data;
 const { Content } = await render(entry);
 
-const url = canonical ?? absoluteUrl(`/blog/${entry.id}`, Astro.site);
+const url = canonical ?? absoluteUrl(`/blog/${entry.id}/`, Astro.site);
 const ogImage = absoluteUrl(entry.data.ogImage ?? "/og-default.png", Astro.site);
 const minutes = readingTimeMinutes(entry.body);
 const showUpdated = isUpdated(entry);
@@ -48,7 +48,7 @@ const breadcrumbJsonLd = {
   "@type": "BreadcrumbList",
   itemListElement: [
     { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/", Astro.site) },
-    { "@type": "ListItem", position: 2, name: "Blog", item: absoluteUrl("/blog", Astro.site) },
+    { "@type": "ListItem", position: 2, name: "Blog", item: absoluteUrl("/blog/", Astro.site) },
     { "@type": "ListItem", position: 3, name: title, item: url },
   ],
 };
@@ -81,7 +81,7 @@ const blogPostingJsonLd = {
   <article class="py-12 sm:py-16">
     <header class="mb-12 flex flex-col gap-6">
       <a
-        href="/blog"
+        href="/blog/"
         class="link-arrow inline-flex w-fit items-center gap-2 text-sm font-semibold text-navy hover:underline"
       >
         <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
@@ -143,7 +143,7 @@ const blogPostingJsonLd = {
       (prev || next) && (
         <nav class="mt-14 flex flex-col gap-4 border-t border-line pt-8 sm:flex-row sm:justify-between" aria-label="More posts">
           {prev ? (
-            <a href={`/blog/${prev.id}`} class="group flex max-w-sm flex-col gap-1">
+            <a href={`/blog/${prev.id}/`} class="group flex max-w-sm flex-col gap-1">
               <span class="text-xs font-medium tracking-wide text-ink-muted uppercase">Previous</span>
               <span class="font-heading text-base font-semibold text-ink group-hover:text-navy">{prev.data.title}</span>
             </a>
@@ -151,7 +151,7 @@ const blogPostingJsonLd = {
             <span />
           )}
           {next && (
-            <a href={`/blog/${next.id}`} class="group flex max-w-sm flex-col gap-1 sm:items-end sm:text-right">
+            <a href={`/blog/${next.id}/`} class="group flex max-w-sm flex-col gap-1 sm:items-end sm:text-right">
               <span class="text-xs font-medium tracking-wide text-ink-muted uppercase">Next</span>
               <span class="font-heading text-base font-semibold text-ink group-hover:text-navy">{next.data.title}</span>
             </a>

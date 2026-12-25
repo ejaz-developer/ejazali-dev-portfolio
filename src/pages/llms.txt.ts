@@ -20,13 +20,16 @@ export async function GET(context: APIContext) {
     "",
     `Site: ${absoluteUrl("/", context.site?.href)}`,
     `Contact: ${absoluteUrl("/#contact", context.site?.href)}`,
-    `Work: ${absoluteUrl("/work", context.site?.href)}`,
+    `Work: ${absoluteUrl("/work/", context.site?.href)}`,
+    "",
+    `Epoxy flooring website design: ${absoluteUrl("/epoxy-flooring-website-design/", context.site)}`,
+    `Freelance development for agencies: ${absoluteUrl("/freelance-web-developer-for-agencies/", context.site)}`,
     "",
     "## Blog",
     "",
     ...posts.map(
       (post) =>
-        `- [${post.data.title}](${absoluteUrl(`/blog/${post.id}`, context.site?.href)}): ${post.data.description}`
+        `- [${post.data.title}](${absoluteUrl(`/blog/${post.id}/`, context.site?.href)}): ${post.data.description}`
     ),
     "",
   ];

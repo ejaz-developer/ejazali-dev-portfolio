@@ -1,0 +1,27 @@
+---
+import Service from "../layouts/Service.astro";
+import { services } from "../data/site";
+const website = services.find(service => service.id === "website")!;
+const webApp = services.find(service => service.id === "web")!;
+---
+<Service
+  title="Freelance Web Developer for Agencies"
+  description="Need development help for a client project? Ejaz Ali turns Figma designs into responsive websites and builds custom web apps for small agencies."
+  intro="You keep the client relationship. I take your designs through development, testing and launch, then hand the code back to your team."
+  action="Send a project brief"
+>
+  <h2>From Figma to a working client site</h2>
+  <p>Send a read-only design link, a page list and the date of your next client review. I’ll check which layouts repeat, where the mobile design needs a decision and what each form should do.</p>
+  <p>For example, a contractor’s site might have six service pages that share a layout. I’ll flag what we can reuse and price the extra pages before you commit to a client deadline.</p>
+  <h2>What your team gets</h2>
+  <ul>
+    <li>Responsive layouts built from your files, including navigation and form states.</li>
+    <li>A preview for your team to review before the client sees it.</li>
+    <li>Checks on phone and desktop layouts, links and form validation.</li>
+    <li>Source code, setup instructions and deployment notes for handoff.</li>
+  </ul>
+  <h2>How much should you budget?</h2>
+  <p>A business website with up to three pages starts at {website.price} USD. A custom web app with sign-in and one dashboard starts at {webApp.price} USD. Send any CMS, hosting or integration requirements so I can include them in the quote.</p>
+  <h2>Need more than a marketing site?</h2>
+  <p>See how I built <a href="/work/record-keeper/">RecordKeeper for sales and payment tracking</a> or used the Gemini API to <a href="/work/cogni-click/">compare video thumbnails in CogniClick</a>. Both projects use Next.js.</p>
+</Service>

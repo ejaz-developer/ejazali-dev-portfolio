@@ -7,7 +7,7 @@ const {title, status, description, image} = entry.data;
 const finished = status === "finished";
 const Tag = finished ? "a" : "article";
 ---
-<Tag class="project" href={finished ? `/work/${entry.id}` : undefined}>
+<Tag class="project" href={finished ? `/work/${entry.id}/` : undefined}>
   {image && <div class="preview"><img src={image} alt="" loading="lazy"/></div>}
   <h3>{title}{finished ? <ArrowUpRight size={22}/> : <small>In development</small>}</h3>
   <p>{description}</p>

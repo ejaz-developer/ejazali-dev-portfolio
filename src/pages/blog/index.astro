@@ -9,11 +9,11 @@ const posts = (await getCollection("blog")).filter(isPublished).sort(byDateDesc)
 ---
 
 <Base
-  title="Blog"
+  title="Small Business Software & MVP Development Blog"
   description="Practical writing on MVP costs, replacing spreadsheets, and build-vs-buy decisions — by Ejaz, full-stack developer."
 >
   <section class="flex flex-col gap-8 py-12 sm:py-16">
-    <SectionHeading id="blog" title="Blog" note="Notes on building the right software" />
+    <SectionHeading id="blog" title="Small Business Software & MVP Development Blog" note="Notes on building the right software" />
     {
       posts.length > 0 ? (
         <div class="max-w-4xl">

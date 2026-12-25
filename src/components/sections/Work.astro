@@ -9,7 +9,7 @@ const entries = (await getCollection("work"))
 <section class="block-section" id="work">
   <div class="section-top">
     <h2>Selected work</h2>
-    <a href="/work">All projects <ArrowUpRight size={17}/></a>
+    <a href="/work/">All projects <ArrowUpRight size={17}/></a>
   </div>
   <div class="grid gap-8 md:grid-cols-2">
     {entries.map(entry => <WorkCard entry={entry} />)}

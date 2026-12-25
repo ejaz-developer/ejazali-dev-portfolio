@@ -1,0 +1,25 @@
+---
+import Service from "../layouts/Service.astro";
+import { services } from "../data/site";
+const website = services.find(service => service.id === "website")!;
+---
+<Service
+  title="Epoxy Flooring Website Design for Contractors"
+  description={`Garage floor coating websites from ${website.price}. Show before-and-after photos, list service areas and collect quote requests with job details by email.`}
+  intro={`I build mobile-friendly websites for garage floor coating contractors from ${website.price} USD. Homeowners can see your finishes and request an estimate while they’re standing in their garage.`}
+  action="Request a website quote"
+>
+  <h2>What goes on a three-page flooring website?</h2>
+  <ol>
+    <li><strong>Services and coverage.</strong> Show the floors you coat, the towns you serve and how customers can reach you. Explain what you do about cracks, old coatings and uneven concrete.</li>
+    <li><strong>Project gallery.</strong> Pair before-and-after shots from the same angle. A caption like “Two-car garage, full flake finish, charcoal trim” helps a homeowner recognize a job like theirs.</li>
+    <li><strong>Request an estimate.</strong> Send the details to your inbox so you can decide whether to call, ask for photos or schedule a visit.</li>
+  </ol>
+  <h2>What should the quote form ask?</h2>
+  <p>I’d start with a ZIP or postal code, garage size, current surface and preferred contact method. Let people choose “one car,” “two cars” or “larger” if they don’t know the square footage. If you need close-ups of cracks or peeling paint, we can discuss photo uploads.</p>
+  <h2>What does the {website.price} starting price cover?</h2>
+  <ul>{website.includes.map(item => <li>{item}</li>)}</ul>
+  <p>You supply the project photos, service area and business details. Hosting, domain registration and paid tools are separate. If you already have a site, send the link and tell me what’s missing.</p>
+  <h2>What happens after a lead arrives?</h2>
+  <p>If email works for your crew, keep it. If estimates get lost between the inbox and a shared spreadsheet, I can quote a separate job tracking app. Here’s <a href="/blog/outgrown-spreadsheets/">how to tell when a spreadsheet has become a bottleneck</a>.</p>
+</Service>

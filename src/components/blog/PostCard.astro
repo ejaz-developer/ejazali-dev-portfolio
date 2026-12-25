@@ -4,7 +4,7 @@ import { readingTimeMinutes, formatDate } from "../../lib/blog";
 interface Props { entry: PostEntry }
 const {entry} = Astro.props;
 ---
-<a href={`/blog/${entry.id}`} class="block border-t border-line py-8">
+<a href={`/blog/${entry.id}/`} class="block border-t border-line py-8">
   <small>{formatDate(entry.data.date)} · {readingTimeMinutes(entry.body)} min read</small>
   <h2 class="mt-3 mb-2 text-2xl font-semibold">{entry.data.title}</h2>
   <p class="max-w-3xl">{entry.data.description}</p>

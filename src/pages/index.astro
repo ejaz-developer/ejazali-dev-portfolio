@@ -1,4 +1,6 @@
 ---
+import { services, site } from "../data/site";
+const developerId = site.url + "/#ejaz";
 import Base from "../layouts/Base.astro";
 import Hero from "../components/sections/Hero.astro";
 import About from "../components/sections/About.astro";
@@ -7,7 +9,29 @@ import Services from "../components/sections/Services.astro";
 import Contact from "../components/sections/Contact.astro";
 ---
 
-<Base>
+<Base
+  title="Contractor Web Design & Freelance App Development"
+  description="Hire Ejaz Ali for contractor websites from $500, custom job tracking apps and freelance development for agencies. See example projects and USD pricing."
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "WebSite", name: site.name, url: site.url + "/", creator: { "@id": developerId } },
+      {
+        "@type": "Person", "@id": developerId, name: site.name, url: site.url + "/",
+        jobTitle: "Freelance full-stack developer", email: site.email,
+        sameAs: site.socials.map(social => social.href),
+        makesOffer: services.map(service => ({
+          "@type": "Offer", url: site.url + "/#services",
+          priceSpecification: {
+            "@type": "PriceSpecification", priceCurrency: "USD",
+            minPrice: Number(service.price.replace(/[$,]/g, "")),
+          },
+          itemOffered: { "@type": "Service", name: service.title, description: service.description },
+        })),
+      },
+    ],
+  })} />
   <Hero />
   <Work />
   <Services />

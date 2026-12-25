@@ -11,6 +11,7 @@ interface Props {
   ogImage?: string;
   ogType?: "website" | "article";
   url?: string;
+  noindex?: boolean;
 }
 
 const {
@@ -19,6 +20,7 @@ const {
   ogImage = "/og-default.png",
   ogType = "website",
   url,
+  noindex = false,
 } = Astro.props;
 const pageTitle = title ? `${title} — ${site.name}` : `${site.name} — Freelance Full-Stack Developer`;
 const canonical = url ?? new URL(Astro.url.pathname, site.url).href;
@@ -35,7 +37,10 @@ const resolvedOgImage = new URL(ogImage, site.url).href;
     <title>{pageTitle}</title>
     <meta name="title" content={pageTitle} />
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <meta name="author" content={site.name} />
+    <meta property="og:site_name" content={site.name} />
+    <slot name="head" />
     <link rel="alternate" type="application/rss+xml" title={site.name} href="/rss.xml" />
     <meta name="google-site-verification" content="TM1GWifCRiB9l7q1uM7lKN04Tnl6o5sjfCJ-GDQ7NZE" />
     <meta property="og:type" content={ogType} />
