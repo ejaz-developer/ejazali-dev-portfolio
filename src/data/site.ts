@@ -3,7 +3,7 @@ export const site = {
   email: "helloejazofficial@gmail.com",
   description:
     "Ejaz Ali is a freelance full-stack developer building websites, web and mobile apps, SaaS products and AI integrations for small agencies and service businesses.",
-  url: "https://hello-ejaz.vercel.app",
+  url: new URL(import.meta.env.SITE).origin,
   socials: [
     {
       id: "github",

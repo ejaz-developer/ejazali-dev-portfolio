@@ -1,3 +1,4 @@
+import { site } from "../data/site";
 import type { CollectionEntry } from "astro:content";
 
 export type PostEntry = CollectionEntry<"blog">;
@@ -39,11 +40,7 @@ export function isUpdated(entry: PostEntry): boolean {
   );
 }
 
-/** Absolute URL for an site-relative path, using the configured site origin. */
-export function absoluteUrl(
-  path: string,
-  site: string | URL | undefined,
-): string {
-  const base = site?.toString() ?? "https://hello-ejaz.vercel.app";
-  return new URL(path, base).href;
+/** Absolute URL for a site-relative path, using the configured site origin. */
+export function absoluteUrl(path: string): string {
+  return new URL(path, site.url).href;
 }

@@ -5,7 +5,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
-  site: "https://hello-ejaz.vercel.app",
+  site: "https://www.helloejaz.site",
   integrations: [react(), mdx(), sitemap()],
   vite: {
     plugins: [tailwindcss()],

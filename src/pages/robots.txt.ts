@@ -1,4 +1,8 @@
-# All crawlers, including AI answer engines, are welcome.
+import type { APIRoute } from "astro";
+
+export const GET: APIRoute = ({ site }) => {
+  const sitemap = new URL("/sitemap-index.xml", site);
+  return new Response(`# All crawlers, including AI answer engines, are welcome.
 # This site is static, crawlable content meant to be read and cited.
 User-agent: *
 Allow: /
@@ -40,4 +44,8 @@ Allow: /
 User-agent: cohere-ai
 Allow: /
 
-Sitemap: https://hello-ejaz.vercel.app/sitemap-index.xml
+Sitemap: ${sitemap}
+`, {
+    headers: { "Content-Type": "text/plain; charset=utf-8" },
+  });
+};

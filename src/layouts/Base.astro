@@ -41,7 +41,7 @@ const resolvedOgImage = new URL(ogImage, site.url).href;
     <meta name="author" content={site.name} />
     <meta property="og:site_name" content={site.name} />
     <slot name="head" />
-    <link rel="alternate" type="application/rss+xml" title={site.name} href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title={site.name} href={new URL("/rss.xml", site.url).href} />
     <meta name="google-site-verification" content="TM1GWifCRiB9l7q1uM7lKN04Tnl6o5sjfCJ-GDQ7NZE" />
     <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonical} />

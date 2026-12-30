@@ -1,27 +1,20 @@
-# 06 — Domain migration off hello-ejaz.vercel.app
+# 06 — Move the portfolio to www.helloejaz.site
 
-Status: needs-triage
+Status: ready-for-human
 
-## Context
+## Verified
 
-The blog and site currently live on `hello-ejaz.vercel.app`. Per the grilling
-decision (Q1, option b) we launch there now and migrate to a custom domain
-later. A free subdomain is weaker for brand credibility and link equity, and it
-is what AI crawlers would cite verbatim — so migration is worth doing, just not
-blocking launch.
+- Vercel serves `https://www.helloejaz.site/` over HTTPS. Both
+  `helloejaz.site` and `hello-ejaz.vercel.app` return permanent 308 redirects
+  that preserve the tested blog path and query string.
+- The local build uses the Astro site setting for canonical URLs, structured
+  data, social metadata, the sitemap, robots.txt, RSS and llms.txt.
+- The default social preview artwork contains no domain name.
 
-## Work when a domain is bought
+## Release and Search Console
 
-- Point the custom domain at Vercel (DNS + Vercel domain config).
-- Update `site.url` in `src/data/site.ts` and `site` in `astro.config.mjs`.
-- Update the hardcoded origin in `public/robots.txt` (Sitemap line) and the
-  `absoluteUrl` fallback in `src/lib/blog.ts`.
-- Set the canonical domain in GSC; submit the new sitemap; use GSC's
-  Change of Address tool.
-- Add 301 redirects from `hello-ejaz.vercel.app` to the new domain (Vercel
-  `redirects` in `vercel.json`) so existing URLs and citations keep working.
-- Regenerate the default OG image (`public/og-default.png`) to show the new URL.
-
-## Blocked on
-
-- Ejaz buying a custom domain (decision + purchase is his).
+- Deploy the changes and confirm the live homepage canonical and sitemap use
+  `https://www.helloejaz.site/`.
+- Verify ownership of the new property in Google Search Console and submit
+  `https://www.helloejaz.site/sitemap-index.xml`.
+- Use Change of Address from the old property and keep the redirects active.
