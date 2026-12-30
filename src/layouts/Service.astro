@@ -1,14 +1,17 @@
 ---
 import Base from "./Base.astro";
-import { site, packageEmail } from "../data/site";
+import { site, emailLink } from "../data/site";
 
 interface Props {
   title: string;
+  seoTitle?: string;
   description: string;
-  intro: string;
+  intro?: string;
+  id?: string;
   action: string;
 }
-const { title, description, intro, action } = Astro.props;
+const { title, description, intro = description, action, id } = Astro.props;
+const contact = id ? `/?service=${id}#contact` : "/#contact";
 const url = new URL(Astro.url.pathname, site.url).href;
 const service = {
   "@context": "https://schema.org",
@@ -19,16 +22,16 @@ const service = {
   provider: { "@type": "Person", "@id": site.url + "/#ejaz", name: site.name, url: site.url + "/" },
 };
 ---
-<Base title={title} description={description}>
+<Base title={Astro.props.seoTitle ?? title} description={description} ogImage={id ? `/og/${id}.png` : undefined}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(service)} />
   <article class="py-14 md:py-20">
-    <a class="text-sm text-navy hover:underline" href="/#services">← All packages and prices</a>
+    <a class="text-sm text-navy hover:underline" href="/#services">← All services</a>
     <h1 class="display mt-7 text-[clamp(2.25rem,5vw,4rem)]">{title}</h1>
     <p class="mt-5 mb-7 text-xl">{intro}</p>
-    <a class="primary inline-block font-medium" href={packageEmail(title)}>{action}</a>
+    <a class="primary inline-block font-medium" href={contact}>{action}</a>
     <div class="prose prose-lg mt-12 max-w-none border-t border-line pt-10">
       <slot />
     </div>
-    <p class="mt-10 border-t border-line pt-7">Email <a class="text-navy hover:underline" href={packageEmail(title)}>{site.email}</a> or use the <a class="text-navy hover:underline" href="/#contact">project inquiry form</a>.</p>
+    <p class="mt-10 border-t border-line pt-7">Email <a class="text-navy hover:underline" href={emailLink}>{site.email}</a> or use the <a class="text-navy hover:underline" href={contact}>project enquiry form</a>.</p>
   </article>
 </Base>

@@ -1,26 +1,33 @@
 ---
-import { services, packageEmail } from "../../data/site";
-import { Check, ArrowUpRight } from "lucide-react";
+import { services } from "../../data/site";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 ---
 <section class="block-section" id="services">
-  <div class="section-top">
-    <h2>Project packages</h2>
-    <p>Starting prices in USD</p>
+  <h2 class="mb-9">Services</h2>
+  {services.map((service,i) => (
+    <div class="offer" id={i === 2 ? "products" : undefined}>
+      <h3><a href={`/services/${service.id}/`}>{service.title} <ArrowUpRight size={19}/></a></h3>
+      <div>
+        <p>{service.description}</p>
+        <a class="text-link" href={`/services/${service.id}/`}>{service.action} <ArrowRight size={16}/></a>
+      </div>
+    </div>
+  ))}
+  <div class="sprint">
+    <div>
+      <p class="eyebrow">Feature sprint</p>
+      <h2>Start with one feature.</h2>
+      <p>You don’t need to commit to an entire project to work with me. Let’s start with one clearly defined problem, agree on the deliverables and build something useful.</p>
+      <p>We’ll agree on the scope, a fixed quote and a timeline before work begins.</p>
+      <a class="primary" href="/?service=sprint#contact">Tell Me What You Need <ArrowUpRight size={18}/></a>
+    </div>
+    <ul class="checklist">
+      <li>Fix an application bug</li>
+      <li>Add an AI feature</li>
+      <li>Integrate an API</li>
+      <li>Improve a booking or enquiry flow</li>
+      <li>Build a dashboard or app screen</li>
+      <li>Create a small prototype</li>
+    </ul>
   </div>
-  <div class="packages">
-    {services.map(({title, description, price, includes}) => (
-      <article class="service">
-        <h3>{title}</h3>
-        <p class="price">From <strong>{price}</strong></p>
-        <p>{description}</p>
-        <ul>
-          {includes.map(item => <li><Check size={17} aria-hidden="true"/>{item}</li>)}
-        </ul>
-        <a class="outline-link" href={packageEmail(title)} aria-label={`Ask about ${title}`}>
-          Ask about this package <ArrowUpRight size={17} aria-hidden="true"/>
-        </a>
-      </article>
-    ))}
-  </div>
-  <p class="mt-6 text-sm">You’ll get a written quote before work begins. Hosting, paid tools and app store fees are separate.</p>
 </section>

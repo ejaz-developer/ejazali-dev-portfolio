@@ -1,0 +1,33 @@
+---
+import { getEntry } from "astro:content";
+import Service from "../../layouts/Service.astro";
+import { services } from "../../data/site";
+
+export function getStaticPaths() {
+  return services.map(service => ({params: {slug: service.id}, props: {service}}));
+}
+const {service} = Astro.props;
+const project = await getEntry("work", service.project);
+if (!project) throw new Error(`Missing related project: ${service.project}`);
+---
+<Service {...service}>
+  <h2>Where I can help</h2>
+  <p>{service.problem}</p>
+  <ul>{service.solutions.map(item => <li>{item}</li>)}</ul>
+  <h2>Example first milestone</h2>
+  <p>{service.example}</p>
+  <h2>What you receive</h2>
+  <p>{service.delivery}</p>
+  <p>I’ll check your existing setup and agree on the scope, fixed quote and timeline with you before I start.</p>
+  <h2>Related personal project</h2>
+  <a href={`/work/${project.id}/`}>
+    <img class="rounded-lg" src={project.data.image.replace(".png", ".webp")} alt="" loading="lazy" width={project.data.width} height={project.data.height}/>
+    {service.evidence}
+  </a>
+  {service.id === "business-websites-automation" && (
+    <p>For a more specific example, see <a href="/epoxy-flooring-website-design/">how I’d design a flooring estimate form</a>.</p>
+  )}
+  {service.id === "product-rescue" && (
+    <p>Working from a client brief? See <a href="/freelance-web-developer-for-agencies/">how I work with design agencies</a>.</p>
+  )}
+</Service>

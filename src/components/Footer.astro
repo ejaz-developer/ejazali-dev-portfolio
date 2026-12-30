@@ -6,6 +6,7 @@ const icons = { github: IconBrandGithub, linkedin: IconBrandLinkedin, x: IconBra
 <footer class="wrap flex items-center justify-between border-t border-line py-8 text-sm text-ink-muted">
   © {new Date().getFullYear()} {site.name}
   <div class="flex gap-6">
+    <a href="/blog/">Blog</a>
     {site.socials.map(({id, label, href}) => {
       const Icon = icons[id];
       return <a href={href} aria-label={label}><Icon size={21} stroke={1.6}/></a>

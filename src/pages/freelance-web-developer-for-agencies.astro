@@ -1,8 +1,5 @@
 ---
 import Service from "../layouts/Service.astro";
-import { services } from "../data/site";
-const website = services.find(service => service.id === "website")!;
-const webApp = services.find(service => service.id === "web")!;
 ---
 <Service
   title="Freelance Web Developer for Agencies"
@@ -21,7 +18,7 @@ const webApp = services.find(service => service.id === "web")!;
     <li>Source code, setup instructions and deployment notes for handoff.</li>
   </ul>
   <h2>How much should you budget?</h2>
-  <p>A business website with up to three pages starts at {website.price} USD. A custom web app with sign-in and one dashboard starts at {webApp.price} USD. Send any CMS, hosting or integration requirements so I can include them in the quote.</p>
+  <p>I quote a fixed scope after checking the designs, features and timeline. Send any CMS, hosting or integration requirements so I can include them in the quote.</p>
   <h2>Need more than a marketing site?</h2>
   <p>See how I built <a href="/work/record-keeper/">RecordKeeper for sales and payment tracking</a> or used the Gemini API to <a href="/work/cogni-click/">compare video thumbnails in CogniClick</a>. Both projects use Next.js.</p>
 </Service>

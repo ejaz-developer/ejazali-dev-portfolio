@@ -1,13 +1,83 @@
 ---
-import ContactForm from "../react/ContactForm";
 import { site, emailLink, services } from "../../data/site";
-import { ArrowUpRight } from "lucide-react";
 ---
 <section class="block-section split" id="contact">
   <div>
-    <h2>Tell me about your project</h2>
-    <p class="my-6 max-w-md">What should a customer or teammate be able to do? Send a short description, your budget and your ideal launch date. I’ll reply with next steps and an estimate.</p>
-    <a class="inline-flex items-center gap-2 text-navy hover:underline" href={emailLink}>{site.email}<ArrowUpRight size={18}/></a>
+    <h2>What problem are you trying to solve?</h2>
+    <p class="my-6 max-w-md">Tell me about your business, product or idea. We can figure out the best next step together.</p>
+    <a class="text-link" href={emailLink}>{site.email} ↗</a>
   </div>
-  <ContactForm client:visible services={services}/>
+  <div class="min-w-0">
+    <form action="https://formspree.io/f/xvkkkkql" method="post" class="grid gap-5 sm:grid-cols-2">
+      <label>Name<input name="name" autocomplete="name" required pattern=".*\S.*" /></label>
+      <label>Email<input type="email" name="email" autocomplete="email" required /></label>
+      <label class="sm:col-span-2">What do you need help with?
+        <select name="service" required>
+          <option value="" disabled selected>Select a service</option>
+          {services.map(s => <option data-id={s.id}>{s.title}</option>)}
+          <option data-id="sprint">One feature or fix</option>
+          <option>Something else / I’m not sure</option>
+        </select>
+      </label>
+      <label class="sm:col-span-2">Describe the problem or idea
+        <textarea name="message" required rows="5" placeholder="What happens today? What would you like to change?"></textarea>
+      </label>
+      <label class="sm:col-span-2">Existing website or app URL (optional)
+        <input name="project_url" type="url" pattern="https?://.+" title="Include https:// or http://" placeholder="https://example.com" />
+      </label>
+      <label class="sm:col-span-2">Budget range (optional)
+        <input name="budget" placeholder="Include your currency" />
+      </label>
+      <button class="primary justify-self-start" type="submit">Send message ↗</button>
+    </form>
+    <p role="status" tabindex="-1" class="mt-4"></p>
+  </div>
 </section>
+<script>
+  const form = document.querySelector<HTMLFormElement>("#contact form")!;
+  const select = form.querySelector("select")!;
+  const requested = new URLSearchParams(location.search).get("service");
+  const option = Array.from(select.options).find(o => o.dataset.id === requested);
+  if (option && !select.value) option.selected = true;
+
+  const message = form.querySelector("textarea")!;
+  const button = form.querySelector("button")!;
+  const status = document.querySelector<HTMLElement>("#contact [role=status]")!;
+  message.addEventListener("input", () => message.setCustomValidity(""));
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (button.disabled) return;
+    if (!message.value.trim()) {
+      message.setCustomValidity("Please describe your problem or idea.");
+      message.reportValidity();
+      return;
+    }
+    button.disabled = true;
+    button.textContent = "Sending…";
+    status.textContent = "";
+    try {
+      const response = await fetch(form.action, {
+        method: "POST", body: new FormData(form), headers: { Accept: "application/json" },
+        signal: AbortSignal.timeout(30000),
+      });
+      if (!response.ok) throw new Error("Submission failed");
+      form.hidden = true;
+      status.textContent = "Thanks for getting in touch. Your form was submitted. I’ll reply by email.";
+    } catch {
+      status.textContent = "I couldn’t confirm your submission. Please try again or email me directly.";
+      button.disabled = false;
+      button.textContent = "Send message ↗";
+    }
+    status.focus();
+  });
+</script>
+<style>
+  label { font-size: .925rem; font-weight: 550; min-width:0 }
+  input, select, textarea {
+    display:block; width:100%; margin-top:8px; border:1px solid #576466;
+    background:var(--card); border-radius:7px; padding:12px;
+    font-size:1rem; font-weight:400; color-scheme:dark;
+  }
+  ::placeholder {color:var(--muted-foreground)}
+  button:disabled {opacity:.7; cursor:wait}
+</style>

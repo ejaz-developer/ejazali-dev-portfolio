@@ -3,7 +3,6 @@ import { getCollection } from "astro:content";
 import { ArrowUpRight } from "lucide-react";
 import WorkCard from "../work/WorkCard.astro";
 const entries = (await getCollection("work"))
-  .filter(entry => entry.data.status === "finished")
   .sort((a,b) => b.data.date.valueOf() - a.data.date.valueOf());
 ---
 <section class="block-section" id="work">

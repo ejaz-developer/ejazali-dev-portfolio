@@ -1,21 +1,25 @@
 ---
 title: "RecordKeeper"
-description: "Record sales, track payments and check customer balances in one place."
+description: "Record sales, track payments and check outstanding balances in one customer ledger."
+problem: "A customer pays part of an invoice and comes back a week later. If the sale is in a notebook and the payment is in a spreadsheet, the owner has to check both before answering a simple question. How much is left?"
+caption: "RecordKeeper sign-in screen with an overview of the sales and ledger tools."
 status: finished
 stack: ["Next.js", "Appwrite"]
 liveUrl: "https://recordkeeper-pink.vercel.app/"
 image: "/projects-images/RecordKeeper-.png"
+width: 1918
+height: 997
 date: 2025-12-01
 ---
 
-## The Problem
+## What I built
 
-Small businesses track sales and ledgers in notebooks or spreadsheets: entries get lost, totals are added by hand, and nobody has a trusted view of what was sold or owed at the end of the day.
+I built a point-of-sale app that keeps each customer’s sales and payments together. I designed the ledger, connected it to the database and built the screens for entering transactions and checking balances.
 
-## The Build
+## Walk through a partial payment
 
-RecordKeeper is a point-of-sale system built with Next.js and Appwrite. It records sales, maintains customer ledgers, and gives a business owner a single place to see what was sold, what's outstanding, and who owes what — replacing the paper-and-spreadsheet process.
+1. Record a sale against a customer. For example, a shop sells goods worth 100 on credit.
+2. Enter a payment of 60 against that customer.
+3. Open the ledger to check both entries and the outstanding 40.
 
-## Challenges
-
-Modeling ledger state so a payment, partial payment, and refund all roll up correctly without requiring the owner to do manual reconciliation.
+The owner can trace the balance back to the original entries when a customer asks about a payment.

@@ -1,69 +1,42 @@
 ---
-import type { GetStaticPaths } from "astro";
 import { getCollection, render } from "astro:content";
 import Base from "../../layouts/Base.astro";
+import { site } from "../../data/site";
 
-export const getStaticPaths = (async () => {
-  const entries = (await getCollection("work")).filter(
-    (entry) => entry.data.status === "finished"
-  );
-  return entries.map((entry) => ({
-    params: { slug: entry.id },
-    props: { entry },
-  }));
-}) satisfies GetStaticPaths;
-
+export async function getStaticPaths() {
+  return (await getCollection("work")).map(entry => ({ params: { slug: entry.id }, props: { entry } }));
+}
 const { entry } = Astro.props;
-const { title, description, stack, liveUrl, date } = entry.data;
+const { title, description, stack, liveUrl, image, status, caption, problem } = entry.data;
 const { Content } = await render(entry);
-const formatted = date.toLocaleDateString("en-US", {
-  year: "numeric",
-  month: "long",
-});
+const project = {
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  name: title, description, image: new URL(image, site.url).href,
+  url: new URL(Astro.url.pathname, site.url).href,
+  creator: { "@type": "Person", "@id": site.url + "/#ejaz", name: site.name },
+  creativeWorkStatus: status === "finished" ? "Completed" : "In development",
+};
 ---
-
-<Base title={title} description={description} ogImage={entry.data.image}>
-  <article class="py-12 sm:py-16">
-    <header class="mb-12 flex flex-col gap-6">
-      <a
-        href="/#work"
-        class="link-arrow inline-flex w-fit items-center gap-2 text-sm font-semibold text-navy hover:underline"
-      >
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-          <path d="M13 7H3M6 3L2 7l4 4" stroke="currentColor" stroke-width="1.7"></path>
-        </svg>
-        Back to work
+<Base title={title + " | Project walkthrough"} description={description} ogImage={image}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(project)} />
+  <article class="py-14">
+    <a href="/work/" class="text-navy">← All projects</a>
+    <p class="eyebrow mt-10">Personal project · {project.creativeWorkStatus}</p>
+    <h1 class="display my-4 text-4xl sm:text-6xl">{title}</h1>
+    <p class="mb-8 text-xl">{problem}</p>
+    <figure>
+      <a href={image} aria-label={`Open full-size screenshot of ${title}`}>
+        <img class="rounded-lg border" src={image} alt={caption} width={entry.data.width} height={entry.data.height}/>
       </a>
-      <h1 class="display max-w-[18ch] text-[clamp(2rem,5vw,3.5rem)] text-ink">{title}</h1>
-      <p class="max-w-2xl text-lg leading-relaxed text-ink-muted">{description}</p>
-      <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
-        <span class="text-sm text-ink-muted">{formatted}</span>
-        <ul class="flex flex-wrap gap-1.5">
-          {
-            stack.map((tech) => (
-              <li class="rounded-full bg-surface px-3 py-1 text-xs font-medium text-ink-muted">
-                {tech}
-              </li>
-            ))
-          }
-        </ul>
-        {
-          liveUrl && (
-            <a
-              href={liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-sm font-semibold text-navy underline-offset-4 hover:underline"
-            >
-              View live ↗
-            </a>
-          )
-        }
-      </div>
-    </header>
-    {entry.data.image && <img class="mb-12 rounded-md border border-line" src={entry.data.image} alt={`${title} interface`} />}
+      <figcaption class="my-3 text-sm text-ink-muted">{caption}</figcaption>
+    </figure>
     <div class="prose prose-lg max-w-none">
       <Content />
+      <h2>Technology</h2>
+      <p>{stack.join(" · ")}</p>
+      {liveUrl && <a href={liveUrl}>Visit {title} ↗</a>}
     </div>
+    <a class="primary mt-10" href="/#contact">Discuss a similar project ↗</a>
   </article>
 </Base>

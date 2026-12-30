@@ -1,5 +1,5 @@
 import { getCollection } from "astro:content";
-import { site } from "../data/site";
+import { site, services } from "../data/site";
 import { isPublished, byDateDesc, absoluteUrl } from "../lib/blog";
 
 /**
@@ -8,7 +8,9 @@ import { isPublished, byDateDesc, absoluteUrl } from "../lib/blog";
  * at each canonical URL, and an inlined copy would drift out of sync.
  */
 export async function GET() {
-  const posts = (await getCollection("blog")).filter(isPublished).sort(byDateDesc);
+  const posts = (await getCollection("blog"))
+    .filter(isPublished)
+    .sort(byDateDesc);
 
   const lines: string[] = [
     `# ${site.name}`,
@@ -21,6 +23,12 @@ export async function GET() {
     `Contact: ${absoluteUrl("/#contact")}`,
     `Work: ${absoluteUrl("/work/")}`,
     "",
+    ...services.map(
+      (s) => `- [${s.title}](${absoluteUrl(`/services/${s.id}/`)})`,
+    ),
+    ...(await getCollection("work")).map(
+      (w) => `- [${w.data.title}](${absoluteUrl(`/work/${w.id}/`)})`,
+    ),
     `Epoxy flooring website design: ${absoluteUrl("/epoxy-flooring-website-design/")}`,
     `Freelance development for agencies: ${absoluteUrl("/freelance-web-developer-for-agencies/")}`,
     "",
@@ -28,7 +36,7 @@ export async function GET() {
     "",
     ...posts.map(
       (post) =>
-        `- [${post.data.title}](${absoluteUrl(`/blog/${post.id}/`)}): ${post.data.description}`
+        `- [${post.data.title}](${absoluteUrl(`/blog/${post.id}/`)}): ${post.data.description}`,
     ),
     "",
   ];

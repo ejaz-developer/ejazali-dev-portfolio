@@ -1,12 +1,29 @@
 ---
-import { emailLink } from "../../data/site";
+import { ArrowUpRight, ArrowDown, BriefcaseBusiness, CodeXml, ArrowRight } from "lucide-react";
+import { role } from "../../data/site";
 ---
 <section class="hero">
-  <p class="eyebrow">Ejaz Ali · Freelance full-stack developer</p>
-  <h1>Websites and apps for<br/> service businesses<span>.</span></h1>
-  <p class="intro">I help contractors turn site visits into quote requests and keep track of jobs. I also build websites and apps from agency designs.</p>
-  <div class="actions">
-    <a class="primary" href={emailLink}>Email me</a>
-    <a href="#services">See packages & pricing</a>
+  <div>
+    <p class="eyebrow">{role}</p>
+    <h1>I build software that <span>saves you time</span> and helps you make more money.</h1>
+    <p class="intro">I help businesses simplify their workflows and help founders build, fix and improve web and mobile applications.</p>
+    <div class="actions">
+      <a class="primary" href="#contact">Let’s Discuss Your Project <ArrowUpRight size={18}/></a>
+      <a href="#work">Explore My Work <ArrowDown size={17}/></a>
+    </div>
   </div>
 </section>
+<div class="paths grid gap-5 md:grid-cols-2">
+  <a href="/services/business-websites-automation/">
+    <BriefcaseBusiness/>
+    <h2>For Businesses</h2>
+    <p>Need a better website, fewer manual tasks or a simpler way to manage customers? I build solutions around the way your business actually works.</p>
+    <span>Explore Business Solutions <ArrowRight size={17}/></span>
+  </a>
+  <a href="#products">
+    <CodeXml/>
+    <h2>For Founders &amp; Builders</h2>
+    <p>Have an app idea, an unfinished AI-built prototype or an existing product that needs improvements? I can help you take the next step.</p>
+    <span>Explore Product Development <ArrowRight size={17}/></span>
+  </a>
+</div>

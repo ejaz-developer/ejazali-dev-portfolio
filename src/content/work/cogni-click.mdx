@@ -1,21 +1,25 @@
 ---
 title: "CogniClick"
-description: "Compare YouTube thumbnails against a video title with AI feedback."
+description: "Compare YouTube thumbnails against a title with AI feedback before publishing."
+problem: "A creator has two good thumbnails and one video title. One image might repeat the title while the other promises something the video never covers. How do you compare the options before publishing?"
+caption: "CogniClick’s landing page introduces thumbnail analysis and links to the comparison dashboard."
 status: finished
 stack: ["Next.js", "Gemini", "Supabase"]
 liveUrl: "https://cogniclick-three.vercel.app/"
 image: "/projects-images/Cogni-click.png"
+width: 1916
+height: 995
 date: 2026-09-01
 ---
 
-## The Problem
+## What I built
 
-Small creators publish a video, pick a thumbnail, and hope it performs. There's no cheap way to test which thumbnail will click for a given title before the video goes live, so views are left to guesswork.
+I built the upload and comparison interface, connected it to Gemini for image analysis and saved projects and scores in Supabase. Creators can revisit earlier options when they revise a title.
 
-## The Build
+## How to compare two ideas
 
-CogniClick lets a creator enter a title and compare thumbnail options, using the Gemini API to score how well each thumbnail is likely to perform for that title. Next.js handles the frontend and API routes, and Supabase stores creator projects and scores.
+1. Enter a video title and upload alternative thumbnails.
+2. Review the AI scores and feedback for each title and image pairing.
+3. Use the comparison to decide which thumbnail to revise or publish.
 
-## Challenges
-
-Translating visual design into a performance score that actually correlates with clicks, and keeping the comparison fast enough to use before hitting publish.
+A score is a suggestion. Only audience data after publication can tell a creator how people actually responded.

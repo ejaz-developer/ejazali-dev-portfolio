@@ -1,5 +1,5 @@
 ---
-import { ClientRouter, fade } from "astro:transitions";
+
 import "../styles/global.css";
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
@@ -54,11 +54,11 @@ const resolvedOgImage = new URL(ogImage, site.url).href;
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={resolvedOgImage} />
     <meta name="theme-color" content="#0c1011" />
-    <ClientRouter />
   </head>
   <body class="min-h-dvh antialiased">
+    <a class="sr-only focus:not-sr-only" href="#main">Skip to content</a>
     <Nav />
-    <main class="wrap" transition:animate={fade({duration: "260ms"})}>
+    <main id="main" class="wrap">
       <slot />
     </main>
     <Footer />

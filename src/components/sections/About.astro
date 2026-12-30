@@ -1,10 +1,48 @@
-<section class="block-section split" id="about">
-  <h2>Working with me</h2>
+---
+import { site } from "../../data/site";
+const examples = [
+  ["Tour operator", "Collect travel dates, group sizes and budgets in a single trip enquiry so you can suggest a suitable itinerary."],
+  ["Service business", "Let customers attach photos and measurements to a quote request, so you can decide whether you need a site visit."],
+  ["Small retailer", "Check today’s sales and outstanding payments on one screen before closing up."],
+  ["Small team", "Pull names, dates and totals from documents into a table your team can review and export."],
+];
+const steps = [
+  ["Discover", "Tell me who’s struggling and show me what happens today. I’ll send back my understanding of the problem and any open questions."],
+  ["Define", "You get a written scope, a fixed quote, a timeline and a list of what we’ll leave for later. We agree on how to check that it works."],
+  ["Build & Review", "I share a working preview at each milestone. You try the agreed tasks and tell me what needs adjusting before we move on."],
+  ["Handover", "You get the source code, setup instructions and a walkthrough of how to run and maintain your software."],
+];
+---
+<section class="block-section">
+  <h2>What could we build for your business?</h2>
+  <div class="mt-10 grid gap-x-16 gap-y-8 md:grid-cols-2">
+    {examples.map(([title, copy]) => <div><h3 class="subtitle">{title}</h3><p>{copy}</p></div>)}
+  </div>
+  <a class="text-link" href="/services/business-websites-automation/">Explore business workflow automation →</a>
+</section>
+<section class="block-section split">
+  <h2>Why work with me?</h2>
   <div class="space-y-5">
-    <p>You’ll work directly with me from the first email through launch. I’ll ask how you handle the job today, then suggest what to build first.</p>
-    <p>Say you install epoxy garage floors. If every estimate starts with a call to ask about square footage and concrete condition, your quote form can collect those details and photos up front.</p>
-    <a class="inline-block text-navy hover:underline" href="/epoxy-flooring-website-design/">Website design for epoxy flooring contractors →</a>
-    <p>Running an agency? Send your designs and launch date. I’ll flag any gaps, build the site and hand over the code with setup instructions.</p>
-    <a class="inline-block text-navy hover:underline" href="/freelance-web-developer-for-agencies/">Freelance web development for agencies →</a>
+    <p>You talk directly to me, the developer writing your code. We agree on requirements and deliverables before I start, and keep milestones small so you can decide what’s worth funding next.</p>
+    <p>I use AI coding tools to work efficiently. I make the engineering decisions, review the code, debug problems and test the result myself.</p>
+    <p>I keep the code easy to follow and document the setup so you can maintain it with me or another developer.</p>
+  </div>
+</section>
+<section class="block-section">
+  <h2>How I work</h2>
+  <ol class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+    {steps.map(([title, copy],i) => <li><span class="eyebrow">0{i+1}</span><h3 class="subtitle">{title}</h3><p>{copy}</p></li>)}
+  </ol>
+</section>
+<section class="block-section split" id="about">
+  <div>
+    <h2>Hi, I’m Ejaz Ali.</h2>
+    <div class="flex gap-6">{site.socials.slice(0,2).map(s => <a class="text-link" href={s.href}>{s.label} ↗</a>)}</div>
+  </div>
+  <div class="space-y-5">
+    <p>I’m a self-taught developer from Pakistan. I’ve been building software since 2024, learning by making my own products and working through the parts that break.</p>
+    <p>I like questions that start small. How do you check what a customer still owes after a partial payment? How can someone spot the same grammar mistake across several recordings? Those are the kinds of problems I’ve been exploring with RecordKeeper and Mellifra.</p>
+    <p>I work as a React and Next.js developer and I’m also building mobile applications.</p>
+    <ul class="flex flex-wrap gap-2">{["TypeScript","Node.js","PostgreSQL","Supabase","Appwrite","AI & API integrations"].map(t => <li class="rounded-md bg-card px-3 py-2 text-sm">{t}</li>)}</ul>
   </div>
 </section>

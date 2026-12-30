@@ -10,8 +10,11 @@ const work = defineCollection({
     status: z.enum(["finished", "in-progress"]),
     stack: z.array(z.string()),
     liveUrl: z.url().optional(),
-    /** Project screenshot hosted in /public/projects-images. Falls back to the card wash when absent. */
-    image: z.string().optional(),
+    image: z.string(),
+    width: z.number().positive(),
+    height: z.number().positive(),
+    caption: z.string(),
+    problem: z.string(),
     date: z.coerce.date(),
   }),
 });

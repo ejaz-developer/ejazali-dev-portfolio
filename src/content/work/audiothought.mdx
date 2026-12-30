@@ -1,24 +1,24 @@
 ---
 title: "AudioThought"
-description: "Voice to structured thoughts — turn spoken ideas into organized mindmaps."
+description: "Turn a voice recording into editable notes and organise related ideas in a mind map."
+problem: "Recording an idea while walking is easy. Finding the important point later means listening to the whole recording again and sorting disconnected thoughts by hand."
+caption: "AudioThought’s landing page illustrates voice capture and a sample transcript."
 status: in-progress
-stack: ["Next.js", "Supabase", "Assembly AI"]
+stack: ["Next.js", "Supabase", "AssemblyAI"]
 image: "/projects-images/AudioThought.png"
+width: 1920
+height: 995
 date: 2026-10-01
 ---
 
-## The Problem
+## What I’m building
 
-Thoughts show up as voice memos, rambling notes, and half-finished drafts. Capturing them is easy; turning them into something structured and manageable — a mindmap, an outline, a plan — is the manual part that gets skipped.
+I connected speech transcription to a workspace where a speaker can revisit a session and edit the transcript. I’m developing the mind-map view to make connections between ideas easier to see.
 
-## The Build
+## The workflow I’m designing for
 
-AudioThought transcribes voice input with Assembly AI, stores transcripts and sessions in Supabase, and presents them through a Next.js frontend so a spoken thought can be reviewed, edited, and shaped into structure instead of living as an unsearchable recording.
+1. Speak through an idea, such as a plan for a new product.
+2. Read the transcript and correct any words the transcription missed.
+3. Group key points into branches, such as customer questions, features and next steps.
 
-## Challenges
-
-Keeping the transcription-to-structure flow fast enough that speaking feels like the path of least resistance, and deciding how much structure to impose automatically versus leave for the user to shape.
-
-## Effect
-
-Not yet measured — the project is still in development. Effects will be added once it ships.
+The design challenge is deciding how much structure to suggest while leaving the speaker in charge of what belongs together.

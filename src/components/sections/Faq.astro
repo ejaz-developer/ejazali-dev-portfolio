@@ -1,0 +1,13 @@
+---
+const questions = [
+  ["Can you improve my existing website or app?", "Yes. Send a link and describe what’s getting in the way. I’ll check the existing technology and recommend what to keep and what to change."],
+  ["Can you help with an AI-built prototype?", "Yes. Show me where it stops working. I can review the generated code, trace a bug or connect sign-in, a database or an API."],
+  ["Can I start with a small project?", "Yes. One paid milestone can cover a single fix, screen or integration. You can try the result before deciding on more work."],
+  ["Can you build web and mobile applications?", "Yes. I build web apps and I’m actively developing mobile apps. We can start with a prototype to test the main task on your target devices and agree on release requirements separately."],
+  ["How do you price projects?", "I review your existing setup, scope and timeline before committing. You get a fixed quote for agreed deliverables. If the scope changes, we agree on any price or schedule changes first."],
+];
+---
+<section class="block-section split">
+  <h2>Frequently asked questions</h2>
+  <div>{questions.map(([q,a]) => <details><summary>{q}</summary><p class="pb-5">{a}</p></details>)}</div>
+</section>

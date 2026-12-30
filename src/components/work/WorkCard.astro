@@ -4,11 +4,13 @@ import { ArrowUpRight } from "lucide-react";
 interface Props { entry: CollectionEntry<"work"> }
 const {entry} = Astro.props;
 const {title, status, description, image} = entry.data;
-const finished = status === "finished";
-const Tag = finished ? "a" : "article";
 ---
-<Tag class="project" href={finished ? `/work/${entry.id}/` : undefined}>
-  {image && <div class="preview"><img src={image} alt="" loading="lazy"/></div>}
-  <h3>{title}{finished ? <ArrowUpRight size={22}/> : <small>In development</small>}</h3>
+<a class="project" href={`/work/${entry.id}/`}>
+  <div class="preview"><img src={image.replace(".png",".webp")} alt="" loading="lazy"/></div>
+  <div class="mt-5 flex flex-wrap items-center justify-between gap-2">
+    <strong class="text-2xl font-semibold tracking-tight">{title}</strong>
+    <ArrowUpRight size={20}/>
+  </div>
+  <small class="my-2 block">Personal project · {status === "finished" ? "Completed" : "In development"}</small>
   <p>{description}</p>
-</Tag>
+</a>
