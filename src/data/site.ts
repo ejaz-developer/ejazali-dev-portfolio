@@ -1,6 +1,6 @@
 export const site = {
   name: "Ejaz Ali",
-  email: "helloejazofficial@gmail.com",
+  email: "ejaz@helloejaz.site",
   description:
     "Ejaz Ali is a freelance full-stack developer building websites, web and mobile apps, SaaS products and AI integrations for small agencies and service businesses.",
   url: new URL(import.meta.env.SITE).origin,
