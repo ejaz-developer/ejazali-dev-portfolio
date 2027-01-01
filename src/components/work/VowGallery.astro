@@ -1,0 +1,50 @@
+---
+const groups = [
+  ["Daily limits", "Today", "Rules", "Blocked"],
+  ["Setup and access", "Welcome", "Picker", "SetupPIN", "Unlock", "More", "Share"],
+  ["Feeds and websites", "Shorts", "Sites", "Filter"],
+  ["Focus sessions", "Focus", "Timer", "Activity"],
+  ["Breaks and recovery", "Reset", "Break", "Relax", "Breathing", "Recovery"],
+  ["Brain Forge", "BrainForge", "CenterArrow", "Memory", "OneBack", "Impulse", "Result", "Progress"],
+];
+const labels: Record<string,string> = {
+  Today: "Daily overview", Rules: "App limits", Blocked: "Limit reached",
+  Welcome: "Welcome", Picker: "Choose apps", SetupPIN: "Set a PIN", Unlock: "One-hour pass",
+  More: "Settings", Share: "Share progress", Shorts: "Short videos", Sites: "Blocked websites",
+  Filter: "Web filter", Focus: "Plan a session", Timer: "Focus timer", Activity: "Screen time",
+  Reset: "Reset options", Break: "Protection break", Relax: "Relax mode", Breathing: "Guided breathing",
+  Recovery: "Recovery journal", BrainForge: "Daily challenge", CenterArrow: "Center Arrow",
+  Memory: "Tile Recall", OneBack: "One Back", Impulse: "Tap or Hold", Result: "Round score", Progress: "Weekly progress",
+};
+---
+<div class="not-prose text-base">
+  <label class="flex items-center gap-3 mb-4">Preview theme
+    <select id="vow-theme" class="rounded-lg border px-3 py-2">
+      <option>Dark</option><option>Light</option>
+    </select>
+  </label>
+  {groups.map(([title, ...screens], i) => (
+    <details open={i === 0} class="border-b py-4">
+      <summary class="cursor-pointer font-semibold">{title} ({screens.length})</summary>
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-4">
+        {screens.map(id => (
+          <a data-vow={id} href={`/projects-images/vow-within/Dark-${id}.webp`} class="text-center text-sm">
+            <img src={`/projects-images/vow-within/Dark-${id}.webp`} loading="lazy" width="824" height="1784" alt="" class="mb-2 w-full rounded-xl border"/>
+            {labels[id]}
+          </a>
+        ))}
+      </div>
+    </details>
+  ))}
+</div>
+<script>
+  const theme = document.querySelector<HTMLSelectElement>("#vow-theme");
+  function updateScreens() {
+    document.querySelectorAll<HTMLAnchorElement>("[data-vow]").forEach(link => {
+      link.href = `/projects-images/vow-within/${theme?.value}-${link.dataset.vow}.webp`;
+      link.querySelector("img")!.src = link.href;
+    });
+  }
+  theme?.addEventListener("change", updateScreens);
+  if (theme?.value === "Light") updateScreens();
+</script>

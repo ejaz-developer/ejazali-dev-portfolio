@@ -1,0 +1,30 @@
+---
+title: "Vow Within"
+description: "Set daily app limits, block distracting feeds and time focus sessions on Android."
+problem: "You open YouTube for a tutorial and lose half an hour to Shorts. Blocking YouTube would also cut off the tutorial."
+caption: "Vow Within’s rules, daily overview, limit reminder and focus timer in light and dark mode."
+status: finished
+stack: ["Java", "Android SDK", "AccessibilityService", "UsageStatsManager"]
+image: "/projects-images/VowWithin.png"
+width: 1920
+height: 1000
+date: 2027-01-01
+---
+
+import VowGallery from "../../components/work/VowGallery.astro";
+
+## What I built
+
+I built Vow Within so people can put a limit on a single feed or an entire app. Android’s accessibility service checks the controls visible on screen to recognise feeds like Shorts. That depends on what each app exposes, so I also included a timer for the whole app.
+
+## What happens at the limit
+
+You can give Instagram 25 minutes a day and write a reminder about what you want to do with that time. When the timer runs out, the reminder appears over Instagram. You can go back to the home screen or enter a PIN for an extra hour. When the hour ends, the rule takes effect again.
+
+I kept the rules, usage history and private check-ins on the phone. The app works without an account or internet permission.
+
+## App screens
+
+<VowGallery />
+
+[Visit Vow Within](https://vow-within.hello-ejaz-3885.chatgpt.site/) (requires access)
